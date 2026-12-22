@@ -118,12 +118,6 @@ IF ( [Failed Inspections] > 0 || [Critical Readiness %] < 0.85, "HOLD / REVIEW",
 |---|---|
 | ![Launch overview](site/img/report-01-launch-overview.jpg) | ![Workforce and training](site/img/report-02-workforce-training.jpg) |
 
-**Design concepts.** The images below are layout mock-ups made before building the report. Their numbers and "AI" features are illustrative and are not produced by the model.
-
-| Executive concept | Risk control layout |
-|---|---|
-| ![Executive concept](site/img/concept-executive-overview-thumb.jpg) | ![Risk control layout](site/img/concept-risk-control-thumb.jpg) |
-
 More images, full-size views and an interactive web view are on the [showcase page](https://aahmed339.github.io/Qiddiya-LaunchGuard/).
 
 ## Video
