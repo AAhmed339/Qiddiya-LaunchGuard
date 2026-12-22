@@ -1,0 +1,58 @@
+table FactInspection
+	lineageTag: 8211d155-6a4d-43dc-8f82-62daad7b2bfb
+
+	column InspectionID
+		dataType: string
+		lineageTag: 022d42a3-5a36-4139-9986-f389d244301a
+		summarizeBy: none
+		sourceColumn: InspectionID
+
+	column TaskID
+		dataType: string
+		lineageTag: 01e86e9e-80fa-4035-8312-d745992d79dd
+		summarizeBy: none
+		sourceColumn: TaskID
+
+	column AssetID
+		dataType: string
+		lineageTag: 750cb161-a303-48af-92ad-17b16b33e5ac
+		summarizeBy: none
+		sourceColumn: AssetID
+
+	column InspectionDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d61aa2bd-2a67-469f-90b5-f195872bc308
+		summarizeBy: none
+		sourceColumn: InspectionDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Result
+		dataType: string
+		lineageTag: 1d8e5424-c3b1-4c79-ad33-b6b6615252d8
+		summarizeBy: none
+		sourceColumn: Result
+
+	column Score
+		dataType: int64
+		lineageTag: f7bd2439-abce-4035-96f9-99b1028489e4
+		summarizeBy: none
+		sourceColumn: Score
+
+	column Inspector
+		dataType: string
+		lineageTag: 1128e47e-692d-4475-8a16-98ef76e8beb8
+		summarizeBy: none
+		sourceColumn: Inspector
+
+	partition FactInspection = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblFactInspection", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"InspectionID", type text}, {"TaskID", type text}, {"AssetID", type text}, {"InspectionDate", type date}, {"Result", type text}, {"Score", Int64.Type}, {"Inspector", type text}})
+				in
+				    Typed
+

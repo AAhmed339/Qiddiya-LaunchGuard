@@ -1,0 +1,122 @@
+relationship bd6fb185-f6eb-4f4c-bd88-15b591c0ca66
+	fromColumn: DimAsset.DestinationID
+	toColumn: DimDestination.DestinationID
+
+relationship 95ca912f-586c-4474-a4a8-407bb8e0cca7
+	isActive: false
+	fromColumn: FactTask.DestinationID
+	toColumn: DimDestination.DestinationID
+
+relationship a21a6399-231f-4a15-add4-7f3ed6dbc59b
+	fromColumn: FactRisk.DestinationID
+	toColumn: DimDestination.DestinationID
+
+relationship 8d7fb95a-3aed-4daf-a201-c70891ff25a1
+	isActive: false
+	fromColumn: FactTraining.DestinationID
+	toColumn: DimDestination.DestinationID
+
+relationship 8a168861-e986-4860-a2b5-bbae6c3ab7b0
+	fromColumn: FactResource.DestinationID
+	toColumn: DimDestination.DestinationID
+
+relationship 0681472b-1f48-40a4-986a-7f6da7e582ae
+	fromColumn: FactReadinessWeekly.DestinationID
+	toColumn: DimDestination.DestinationID
+
+relationship 9e5f8108-48b2-4abd-95eb-b638b4a2ed9f
+	fromColumn: DimAsset.WorkstreamID
+	toColumn: DimWorkstream.WorkstreamID
+
+relationship e32ab22e-2045-430c-9d2d-f9647640dba0
+	isActive: false
+	fromColumn: FactTask.WorkstreamID
+	toColumn: DimWorkstream.WorkstreamID
+
+relationship a417c23d-ba6c-46bd-897d-0aa6fadc6689
+	fromColumn: FactRisk.WorkstreamID
+	toColumn: DimWorkstream.WorkstreamID
+
+relationship 9819e109-0a59-4d66-9792-b9e6fac737f7
+	fromColumn: FactResource.WorkstreamID
+	toColumn: DimWorkstream.WorkstreamID
+
+relationship f7c18277-8c56-46eb-89e8-db92c770e20b
+	fromColumn: FactReadinessWeekly.WorkstreamID
+	toColumn: DimWorkstream.WorkstreamID
+
+relationship 3355decd-2be5-4452-948f-597a816c12d3
+	fromColumn: FactTask.PhaseID
+	toColumn: DimPhase.PhaseID
+
+relationship a73e0599-5adb-4199-8ab8-0990b1054b6e
+	fromColumn: FactTask.VendorID
+	toColumn: DimVendor.VendorID
+
+relationship b785f20d-6cf0-404a-bc6f-813c9fe84d78
+	fromColumn: FactTask.AssetID
+	toColumn: DimAsset.AssetID
+
+relationship b50bcaa0-b619-4223-9736-d963ab8cce0b
+	fromColumn: FactInspection.AssetID
+	toColumn: DimAsset.AssetID
+
+relationship 4dfc45b7-8c94-481f-a66e-20848c70c584
+	fromColumn: FactTraining.AssetID
+	toColumn: DimAsset.AssetID
+
+relationship 34115f85-24d1-4b7a-8ca4-2b809fd58bc2
+	isActive: false
+	fromColumn: FactRisk.TaskID
+	toColumn: FactTask.TaskID
+
+relationship 8b0a9a5f-cf4e-418e-ac6e-5c2e9da84ffc
+	isActive: false
+	fromColumn: FactInspection.TaskID
+	toColumn: FactTask.TaskID
+
+relationship ef73ca73-ece1-4e69-a74e-9fc4a0d1dd05
+	fromColumn: FactReadinessWeekly.SnapshotDate
+	toColumn: DimDate.Date
+
+relationship d57775b6-9b48-4161-a3fc-427843c3b759
+	fromColumn: FactTask.DueDate
+	toColumn: DimDate.Date
+
+relationship 35956ff7-003e-4108-95ad-8c793ac34a2c
+	fromColumn: FactRisk.IdentifiedDate
+	toColumn: DimDate.Date
+
+relationship def31406-9e47-4b1d-90e3-c8ae2e2b7ab3
+	fromColumn: FactInspection.InspectionDate
+	toColumn: DimDate.Date
+
+relationship bf7d6812-f1a0-4b88-b327-0c01b56b1b7c
+	fromColumn: FactTraining.Deadline
+	toColumn: DimDate.Date
+
+relationship 5fefe6df-3da6-48ae-9faf-2dd801d3734e
+	isActive: false
+	fromColumn: DimAsset.TargetDate
+	toColumn: DimDate.Date
+
+relationship 8189d877-b8a5-4685-8d6e-54c21728ab4c
+	isActive: false
+	fromColumn: FactDependency.PredecessorTaskID
+	toColumn: FactTask.TaskID
+
+relationship 4e5e9124-2833-4b1c-994e-beff8e33fdd3
+	isActive: false
+	fromColumn: FactDependency.SuccessorTaskID
+	toColumn: FactTask.TaskID
+
+relationship c10b017e-0f08-43ef-a8b1-9854917f77e7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_4ab6f4de-7339-44b1-9c4a-019414c5cf7d.Date
+
+relationship b1be25ac-431f-4806-bc32-2d59e24cebbb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReadinessWeekly.'Readiness Month'
+	toColumn: LocalDateTable_74cddaa1-58e7-443d-a1de-d9ba33cd6783.Date
+

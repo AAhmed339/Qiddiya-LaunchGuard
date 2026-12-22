@@ -1,0 +1,2428 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"LaunchDataPath\",\"DimAsset\",\"DimDate\",\"DimDestination\",\"DimPhase\",\"DimScenario\",\"DimVendor\",\"DimWorkstream\",\"FactDependency\",\"FactInspection\",\"FactReadinessWeekly\",\"FactResource\",\"FactRisk\",\"FactTask\",\"FactTraining\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "LaunchDataPath",
+        "kind": "m",
+        "expression": "\"C:\\Qiddiya-LaunchGuard\\LaunchData.xlsx\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "lineageTag": "f5146a04-7354-4945-8987-04bce23e55f3",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "bd6fb185-f6eb-4f4c-bd88-15b591c0ca66",
+        "fromColumn": "DestinationID",
+        "fromTable": "DimAsset",
+        "toColumn": "DestinationID",
+        "toTable": "DimDestination"
+      },
+      {
+        "name": "95ca912f-586c-4474-a4a8-407bb8e0cca7",
+        "fromColumn": "DestinationID",
+        "fromTable": "FactTask",
+        "isActive": false,
+        "toColumn": "DestinationID",
+        "toTable": "DimDestination"
+      },
+      {
+        "name": "a21a6399-231f-4a15-add4-7f3ed6dbc59b",
+        "fromColumn": "DestinationID",
+        "fromTable": "FactRisk",
+        "toColumn": "DestinationID",
+        "toTable": "DimDestination"
+      },
+      {
+        "name": "8d7fb95a-3aed-4daf-a201-c70891ff25a1",
+        "fromColumn": "DestinationID",
+        "fromTable": "FactTraining",
+        "isActive": false,
+        "toColumn": "DestinationID",
+        "toTable": "DimDestination"
+      },
+      {
+        "name": "8a168861-e986-4860-a2b5-bbae6c3ab7b0",
+        "fromColumn": "DestinationID",
+        "fromTable": "FactResource",
+        "toColumn": "DestinationID",
+        "toTable": "DimDestination"
+      },
+      {
+        "name": "0681472b-1f48-40a4-986a-7f6da7e582ae",
+        "fromColumn": "DestinationID",
+        "fromTable": "FactReadinessWeekly",
+        "toColumn": "DestinationID",
+        "toTable": "DimDestination"
+      },
+      {
+        "name": "9e5f8108-48b2-4abd-95eb-b638b4a2ed9f",
+        "fromColumn": "WorkstreamID",
+        "fromTable": "DimAsset",
+        "toColumn": "WorkstreamID",
+        "toTable": "DimWorkstream"
+      },
+      {
+        "name": "e32ab22e-2045-430c-9d2d-f9647640dba0",
+        "fromColumn": "WorkstreamID",
+        "fromTable": "FactTask",
+        "isActive": false,
+        "toColumn": "WorkstreamID",
+        "toTable": "DimWorkstream"
+      },
+      {
+        "name": "a417c23d-ba6c-46bd-897d-0aa6fadc6689",
+        "fromColumn": "WorkstreamID",
+        "fromTable": "FactRisk",
+        "toColumn": "WorkstreamID",
+        "toTable": "DimWorkstream"
+      },
+      {
+        "name": "9819e109-0a59-4d66-9792-b9e6fac737f7",
+        "fromColumn": "WorkstreamID",
+        "fromTable": "FactResource",
+        "toColumn": "WorkstreamID",
+        "toTable": "DimWorkstream"
+      },
+      {
+        "name": "f7c18277-8c56-46eb-89e8-db92c770e20b",
+        "fromColumn": "WorkstreamID",
+        "fromTable": "FactReadinessWeekly",
+        "toColumn": "WorkstreamID",
+        "toTable": "DimWorkstream"
+      },
+      {
+        "name": "3355decd-2be5-4452-948f-597a816c12d3",
+        "fromColumn": "PhaseID",
+        "fromTable": "FactTask",
+        "toColumn": "PhaseID",
+        "toTable": "DimPhase"
+      },
+      {
+        "name": "a73e0599-5adb-4199-8ab8-0990b1054b6e",
+        "fromColumn": "VendorID",
+        "fromTable": "FactTask",
+        "toColumn": "VendorID",
+        "toTable": "DimVendor"
+      },
+      {
+        "name": "b785f20d-6cf0-404a-bc6f-813c9fe84d78",
+        "fromColumn": "AssetID",
+        "fromTable": "FactTask",
+        "toColumn": "AssetID",
+        "toTable": "DimAsset"
+      },
+      {
+        "name": "b50bcaa0-b619-4223-9736-d963ab8cce0b",
+        "fromColumn": "AssetID",
+        "fromTable": "FactInspection",
+        "toColumn": "AssetID",
+        "toTable": "DimAsset"
+      },
+      {
+        "name": "4dfc45b7-8c94-481f-a66e-20848c70c584",
+        "fromColumn": "AssetID",
+        "fromTable": "FactTraining",
+        "toColumn": "AssetID",
+        "toTable": "DimAsset"
+      },
+      {
+        "name": "34115f85-24d1-4b7a-8ca4-2b809fd58bc2",
+        "fromColumn": "TaskID",
+        "fromTable": "FactRisk",
+        "isActive": false,
+        "toColumn": "TaskID",
+        "toTable": "FactTask"
+      },
+      {
+        "name": "8b0a9a5f-cf4e-418e-ac6e-5c2e9da84ffc",
+        "fromColumn": "TaskID",
+        "fromTable": "FactInspection",
+        "isActive": false,
+        "toColumn": "TaskID",
+        "toTable": "FactTask"
+      },
+      {
+        "name": "ef73ca73-ece1-4e69-a74e-9fc4a0d1dd05",
+        "fromColumn": "SnapshotDate",
+        "fromTable": "FactReadinessWeekly",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "d57775b6-9b48-4161-a3fc-427843c3b759",
+        "fromColumn": "DueDate",
+        "fromTable": "FactTask",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "35956ff7-003e-4108-95ad-8c793ac34a2c",
+        "fromColumn": "IdentifiedDate",
+        "fromTable": "FactRisk",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "def31406-9e47-4b1d-90e3-c8ae2e2b7ab3",
+        "fromColumn": "InspectionDate",
+        "fromTable": "FactInspection",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "bf7d6812-f1a0-4b88-b327-0c01b56b1b7c",
+        "fromColumn": "Deadline",
+        "fromTable": "FactTraining",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "5fefe6df-3da6-48ae-9faf-2dd801d3734e",
+        "fromColumn": "TargetDate",
+        "fromTable": "DimAsset",
+        "isActive": false,
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "8189d877-b8a5-4685-8d6e-54c21728ab4c",
+        "fromColumn": "PredecessorTaskID",
+        "fromTable": "FactDependency",
+        "isActive": false,
+        "toColumn": "TaskID",
+        "toTable": "FactTask"
+      },
+      {
+        "name": "4e5e9124-2833-4b1c-994e-beff8e33fdd3",
+        "fromColumn": "SuccessorTaskID",
+        "fromTable": "FactDependency",
+        "isActive": false,
+        "toColumn": "TaskID",
+        "toTable": "FactTask"
+      },
+      {
+        "name": "c10b017e-0f08-43ef-a8b1-9854917f77e7",
+        "fromColumn": "Date",
+        "fromTable": "DimDate",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_4ab6f4de-7339-44b1-9c4a-019414c5cf7d"
+      },
+      {
+        "name": "b1be25ac-431f-4806-bc32-2d59e24cebbb",
+        "fromColumn": "Readiness Month",
+        "fromTable": "FactReadinessWeekly",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_74cddaa1-58e7-443d-a1de-d9ba33cd6783"
+      }
+    ],
+    "sourceQueryCulture": "ar-SA",
+    "tables": [
+      {
+        "name": "DimAsset",
+        "columns": [
+          {
+            "name": "AssetID",
+            "dataType": "string",
+            "lineageTag": "85389261-9b15-4b5d-b9af-6d573a5c82f9",
+            "sourceColumn": "AssetID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "lineageTag": "3597a2f4-9d08-4be1-92f4-fc00a054956e",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "lineageTag": "1f2a400a-c918-4fed-9704-a35cade30b83",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetName",
+            "dataType": "string",
+            "lineageTag": "90dcb394-0471-4620-b266-82816932ee3c",
+            "sourceColumn": "AssetName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetType",
+            "dataType": "string",
+            "lineageTag": "ce086b48-e3aa-4009-8635-d8cb33f2ab7d",
+            "sourceColumn": "AssetType",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Criticality",
+            "dataType": "string",
+            "lineageTag": "216ad175-bfda-4c9e-b3fb-232ab1be6b91",
+            "sourceColumn": "Criticality",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TargetDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "50170d2f-f865-4e49-831d-7ff3bb851a80",
+            "sourceColumn": "TargetDate",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "aecf85f2-5dd0-4029-bea1-83c40cd38273",
+        "measures": [
+          {
+            "name": "Remaining Readiness %",
+            "expression": [
+              "",
+              "VAR Ready = [Latest Readiness %]",
+              "RETURN",
+              "    IF(ISBLANK(Ready), BLANK(), 1 - Ready)"
+            ],
+            "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %",
+            "lineageTag": "f16da884-b2ef-41e8-9652-7c5477eda8e0"
+          },
+          {
+            "name": "Readiness Cyan",
+            "expression": [
+              "",
+              "IF(ISBLANK([Readiness Yellow]), [Latest Readiness %])"
+            ],
+            "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %",
+            "lineageTag": "0f309071-2a15-444c-adee-6abb7f0fbec7"
+          },
+          {
+            "name": "Readiness Yellow",
+            "expression": [
+              "",
+              "VAR Domain = SELECTEDVALUE('DimWorkstream'[WorkstreamName])",
+              "RETURN",
+              "    IF(",
+              "        Domain IN {\"Safety & Compliance\", \"Permits & Approvals\"},",
+              "        [Latest Readiness %]",
+              "    )"
+            ],
+            "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %",
+            "lineageTag": "8c74fc48-41b9-421a-91a8-c5c2d9625703"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimAsset",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblDimAsset\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"AssetID\", type text}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"AssetName\", type text}, {\"AssetType\", type text}, {\"Criticality\", type text}, {\"TargetDate\", type date}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "0795cbab-692a-4d1b-925d-44063b01f5e4",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_4ab6f4de-7339-44b1-9c4a-019414c5cf7d"
+                },
+                "isDefault": true,
+                "relationship": "c10b017e-0f08-43ef-a8b1-9854917f77e7"
+              }
+            ]
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "94f982d1-a02e-425f-ab9f-d5d11eee4f60",
+            "sourceColumn": "Year",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "MonthNumber",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "dcb302f1-0dc2-4829-a6b7-0a4d39ce7ad8",
+            "sourceColumn": "MonthNumber",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "lineageTag": "174707a6-3cb6-4f5f-88cc-e49b6a63be20",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ISOWeek",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "9cdcafcd-fd6a-4f39-9990-322032d3e125",
+            "sourceColumn": "ISOWeek",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "lineageTag": "c6acf6f7-64ed-4f0f-ac80-598551cee2aa",
+            "sourceColumn": "DayName",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "98b8becd-0755-4231-8b58-5d5503c91dea",
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblDimDate\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"Date\", type date}, {\"Year\", Int64.Type}, {\"MonthNumber\", Int64.Type}, {\"MonthName\", type text}, {\"ISOWeek\", Int64.Type}, {\"DayName\", type text}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDestination",
+        "columns": [
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "lineageTag": "e9c57d83-8685-4447-89a6-dd7cfa0e13b2",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationName",
+            "dataType": "string",
+            "lineageTag": "2aba612b-8354-41b8-80c5-90e055c73401",
+            "sourceColumn": "DestinationName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationType",
+            "dataType": "string",
+            "lineageTag": "01ea36e7-b071-4622-9cb4-e4aa141101ef",
+            "sourceColumn": "DestinationType",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "eb1ba55b-4ec7-4d0d-87e7-ac1cbad3959a",
+        "partitions": [
+          {
+            "name": "DimDestination",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblDimDestination\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"DestinationID\", type text}, {\"DestinationName\", type text}, {\"DestinationType\", type text}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimPhase",
+        "columns": [
+          {
+            "name": "PhaseID",
+            "dataType": "string",
+            "lineageTag": "9f3580c4-99cf-4717-9221-5c6fec87490f",
+            "sourceColumn": "PhaseID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PhaseName",
+            "dataType": "string",
+            "lineageTag": "db0e75c6-7bf9-4fe8-8b0d-8b32f4995ddc",
+            "sourceColumn": "PhaseName",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "646d5249-8951-493d-98e1-85cb5361e21a",
+        "partitions": [
+          {
+            "name": "DimPhase",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblDimPhase\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"PhaseID\", type text}, {\"PhaseName\", type text}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimScenario",
+        "columns": [
+          {
+            "name": "ScenarioID",
+            "dataType": "string",
+            "lineageTag": "a6a406de-95df-4505-a477-9bb232e1f7ce",
+            "sourceColumn": "ScenarioID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ScenarioName",
+            "dataType": "string",
+            "lineageTag": "b411faea-9980-42a0-8394-0ec41a509d9f",
+            "sourceColumn": "ScenarioName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TrainingBoostPct",
+            "dataType": "int64",
+            "lineageTag": "04371a01-e137-46cc-9b3f-069ad76158de",
+            "sourceColumn": "TrainingBoostPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SafetyBoostPct",
+            "dataType": "int64",
+            "lineageTag": "3863ec65-b854-4c17-be09-0263176993cf",
+            "sourceColumn": "SafetyBoostPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ICTBoostPct",
+            "dataType": "int64",
+            "lineageTag": "922142d1-4681-4ffb-8edf-4aacc4dc2c89",
+            "sourceColumn": "ICTBoostPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ExtraShift",
+            "dataType": "int64",
+            "lineageTag": "485972c3-aff4-4611-a908-128a18187fd5",
+            "sourceColumn": "ExtraShift",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "6b0f68c1-6ee5-4d03-9774-d9f55e40be16",
+        "partitions": [
+          {
+            "name": "DimScenario",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblDimScenario\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"ScenarioID\", type text}, {\"ScenarioName\", type text}, {\"TrainingBoostPct\", Int64.Type}, {\"SafetyBoostPct\", Int64.Type}, {\"ICTBoostPct\", Int64.Type}, {\"ExtraShift\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimVendor",
+        "columns": [
+          {
+            "name": "VendorID",
+            "dataType": "string",
+            "lineageTag": "74be0078-da5b-4ce2-afc8-7fe2f931f5df",
+            "sourceColumn": "VendorID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VendorName",
+            "dataType": "string",
+            "lineageTag": "a4eb5937-8af5-45e7-878a-a8c16f280603",
+            "sourceColumn": "VendorName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Specialty",
+            "dataType": "string",
+            "lineageTag": "73f531e5-3240-48ff-a1ae-91e5cb6a83fb",
+            "sourceColumn": "Specialty",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d40624d9-f2f5-46b0-88a0-a2e4a5b4bce2",
+        "partitions": [
+          {
+            "name": "DimVendor",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblDimVendor\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"VendorID\", type text}, {\"VendorName\", type text}, {\"Specialty\", type text}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimWorkstream",
+        "columns": [
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "lineageTag": "2be13181-5b17-4abd-b929-47d3a9c18c08",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamName",
+            "dataType": "string",
+            "lineageTag": "9d71429f-ac97-4c26-97bd-c26f5f0cc676",
+            "sourceColumn": "WorkstreamName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WeightPercent",
+            "dataType": "int64",
+            "lineageTag": "bfde3de1-e0f6-48f2-a2de-4d3f87ef9e48",
+            "sourceColumn": "WeightPercent",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d7fe2c7c-64ce-471f-8aa1-e5e776a915f4",
+        "partitions": [
+          {
+            "name": "DimWorkstream",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblDimWorkstream\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"WorkstreamID\", type text}, {\"WorkstreamName\", type text}, {\"WeightPercent\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactDependency",
+        "columns": [
+          {
+            "name": "DependencyID",
+            "dataType": "string",
+            "lineageTag": "4d041a82-7516-4244-b5bc-e98c93fac2f0",
+            "sourceColumn": "DependencyID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PredecessorTaskID",
+            "dataType": "string",
+            "lineageTag": "fef64d81-5d2e-48b6-8c4f-d3a376c968d2",
+            "sourceColumn": "PredecessorTaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SuccessorTaskID",
+            "dataType": "string",
+            "lineageTag": "2304528d-0b0e-4e64-9087-50c7f5d8fd5f",
+            "sourceColumn": "SuccessorTaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DependencyType",
+            "dataType": "string",
+            "lineageTag": "d24882e8-4694-4fac-8f7a-fd699456ab0b",
+            "sourceColumn": "DependencyType",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LagDays",
+            "dataType": "int64",
+            "lineageTag": "014f58cc-a40d-4bf6-b6d2-e28ecd668ce3",
+            "sourceColumn": "LagDays",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "fbf55edb-a697-4252-b261-fccf8d34e0c7",
+        "partitions": [
+          {
+            "name": "FactDependency",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblFactDependency\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"DependencyID\", type text}, {\"PredecessorTaskID\", type text}, {\"SuccessorTaskID\", type text}, {\"DependencyType\", type text}, {\"LagDays\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactInspection",
+        "columns": [
+          {
+            "name": "InspectionID",
+            "dataType": "string",
+            "lineageTag": "022d42a3-5a36-4139-9986-f389d244301a",
+            "sourceColumn": "InspectionID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TaskID",
+            "dataType": "string",
+            "lineageTag": "01e86e9e-80fa-4035-8312-d745992d79dd",
+            "sourceColumn": "TaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetID",
+            "dataType": "string",
+            "lineageTag": "750cb161-a303-48af-92ad-17b16b33e5ac",
+            "sourceColumn": "AssetID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "InspectionDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "d61aa2bd-2a67-469f-90b5-f195872bc308",
+            "sourceColumn": "InspectionDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Result",
+            "dataType": "string",
+            "lineageTag": "1d8e5424-c3b1-4c79-ad33-b6b6615252d8",
+            "sourceColumn": "Result",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Score",
+            "dataType": "int64",
+            "lineageTag": "f7bd2439-abce-4035-96f9-99b1028489e4",
+            "sourceColumn": "Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Inspector",
+            "dataType": "string",
+            "lineageTag": "1128e47e-692d-4475-8a16-98ef76e8beb8",
+            "sourceColumn": "Inspector",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "8211d155-6a4d-43dc-8f82-62daad7b2bfb",
+        "partitions": [
+          {
+            "name": "FactInspection",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblFactInspection\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"InspectionID\", type text}, {\"TaskID\", type text}, {\"AssetID\", type text}, {\"InspectionDate\", type date}, {\"Result\", type text}, {\"Score\", Int64.Type}, {\"Inspector\", type text}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactReadinessWeekly",
+        "columns": [
+          {
+            "name": "SnapshotDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "437e52fa-a290-4989-8f3a-5998b8f94a25",
+            "sourceColumn": "SnapshotDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "lineageTag": "d8f0eff5-01ee-41df-8183-cb91701b7c53",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "lineageTag": "b073d946-2b8e-4c5f-a813-d7ac1a772a86",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReadinessPct",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "8a428d5b-1412-4b3e-82bd-5ecdc17ae624",
+            "sourceColumn": "ReadinessPct",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "OpenIssues",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "98b58358-0765-4c0f-86d1-49a8fb75647a",
+            "sourceColumn": "OpenIssues",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "CriticalIssues",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "d6084313-c7a2-4115-87aa-0eb5e996e4b6",
+            "sourceColumn": "CriticalIssues",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Week ending (ISO)",
+            "dataType": "string",
+            "lineageTag": "6bdb70d5-8b81-46d1-b3e1-88e8f9810970",
+            "sourceColumn": "Week ending (ISO)",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Readiness Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isDateTimeCustom\":true}"
+              }
+            ],
+            "dataType": "dateTime",
+            "expression": [
+              "",
+              "VAR Snapshot = 'FactReadinessWeekly'[SnapshotDate]",
+              "RETURN",
+              "    IF(",
+              "        NOT ISBLANK(Snapshot),",
+              "        DATE(YEAR(Snapshot), MONTH(Snapshot), 1)",
+              "    )"
+            ],
+            "formatString": "yyyy-mm",
+            "isDataTypeInferred": true,
+            "lineageTag": "979ba2dd-d0e2-4652-b47f-e96d561d2a3a",
+            "summarizeBy": "none",
+            "type": "calculated",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_74cddaa1-58e7-443d-a1de-d9ba33cd6783"
+                },
+                "isDefault": true,
+                "relationship": "b1be25ac-431f-4806-bc32-2d59e24cebbb"
+              }
+            ]
+          },
+          {
+            "name": "Readiness Month Label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "changedProperties": [
+              {
+                "property": "SortByColumn"
+              }
+            ],
+            "dataType": "string",
+            "expression": [
+              "",
+              "FORMAT('FactReadinessWeekly'[Readiness Month], \"MMM yyyy\", \"en-US\")"
+            ],
+            "isDataTypeInferred": true,
+            "lineageTag": "1482b627-9722-43a0-99c0-892253d4e3c7",
+            "sortByColumn": "Readiness Month",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "8044ae50-43a6-4604-b3af-e3a9c8f94d2b",
+        "measures": [
+          {
+            "name": "Tasks",
+            "expression": "COUNTROWS(FactTask)",
+            "lineageTag": "67e0f758-10b4-4def-8b0a-492ac0eeeb0b"
+          },
+          {
+            "name": "Assets",
+            "expression": "DISTINCTCOUNT(DimAsset[AssetID])",
+            "lineageTag": "dee67fbf-dd0b-4737-8f5a-89b489534ff9"
+          },
+          {
+            "name": "Destinations",
+            "expression": "DISTINCTCOUNT(DimDestination[DestinationID])",
+            "lineageTag": "843f2a15-cfc2-41bf-a0d0-b1c2a3e57c5d"
+          },
+          {
+            "name": "Latest Snapshot Date",
+            "expression": "MAX(FactReadinessWeekly[SnapshotDate])",
+            "lineageTag": "1d440573-ec04-4c47-b077-97ef7f446252"
+          },
+          {
+            "name": "Weighted Readiness %",
+            "expression": [
+              "VAR WeightedPoints = SUMX(FactReadinessWeekly, FactReadinessWeekly[ReadinessPct] * RELATED(DimWorkstream[WeightPercent]))",
+              "VAR WeightTotal = SUMX(FactReadinessWeekly, RELATED(DimWorkstream[WeightPercent]))",
+              "RETURN DIVIDE(WeightedPoints, WeightTotal * 100)"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "afd958b8-784a-4bd7-bda7-9bf8775b855f"
+          },
+          {
+            "name": "Latest Readiness %",
+            "expression": [
+              "VAR LatestWeekDate = MAX(FactReadinessWeekly[SnapshotDate])",
+              "RETURN CALCULATE([Weighted Readiness %], KEEPFILTERS(FactReadinessWeekly[SnapshotDate] = LatestWeekDate))"
+            ],
+            "formatString": "0.00%",
+            "lineageTag": "7e7ef432-aa06-4b5c-b9c9-934fe3b184c0"
+          },
+          {
+            "name": "Critical Readiness %",
+            "expression": [
+              "VAR LatestWeekDate = MAX(FactReadinessWeekly[SnapshotDate])",
+              "RETURN CALCULATE([Weighted Readiness %], KEEPFILTERS(FactReadinessWeekly[SnapshotDate] = LatestWeekDate), KEEPFILTERS(DimWorkstream[WorkstreamName] = \"Safety & Compliance\"))"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "d4428303-a0b9-4a2a-b2e6-7f0cea7e2131"
+          },
+          {
+            "name": "Open Risks",
+            "expression": "CALCULATE(COUNTROWS(FactRisk), FactRisk[RiskStatus] <> \"Closed\")",
+            "lineageTag": "654ae4eb-ba76-40c3-a280-7a8de784d230"
+          },
+          {
+            "name": "High Risks",
+            "expression": "CALCULATE(COUNTROWS(FactRisk), FactRisk[RiskScore] >= 15, FactRisk[RiskStatus] <> \"Closed\")",
+            "lineageTag": "8aaae347-4164-4947-b37c-5227cfe0eb7f"
+          },
+          {
+            "name": "Open Blockers",
+            "expression": "CALCULATE(COUNTROWS(FactTask), FactTask[Status] = \"Blocked\")",
+            "lineageTag": "3155cfce-7192-4492-8bb7-d449d375ee0f"
+          },
+          {
+            "name": "Failed Inspections",
+            "expression": "CALCULATE(COUNTROWS(FactInspection), FactInspection[Result] = \"Failed\")",
+            "lineageTag": "541633a0-67e4-4312-a5b4-b4397bb9211c"
+          },
+          {
+            "name": "Training Completion %",
+            "expression": "DIVIDE(SUM(FactTraining[Completed]), SUM(FactTraining[Assigned]), 0)",
+            "formatString": "0.0%",
+            "lineageTag": "a54e11ec-7da9-4cd0-8811-f1d3f705e2df"
+          },
+          {
+            "name": "Net Resource Gap FTE",
+            "expression": "SUM(FactResource[PlannedFTE]) - SUM(FactResource[AvailableFTE])",
+            "lineageTag": "7c2f0e50-38fe-471d-91c4-686491f21a3d"
+          },
+          {
+            "name": "Risk-Weighted Delay Days (Sample Proxy)",
+            "expression": [
+              "VAR OpenRiskRows = FILTER(FactRisk, FactRisk[RiskStatus] <> \"Closed\")",
+              "RETURN DIVIDE(SUMX(OpenRiskRows, FactRisk[PotentialDelayDays] * FactRisk[RiskScore]), SUMX(OpenRiskRows, FactRisk[RiskScore]), 0)"
+            ],
+            "lineageTag": "9afa3054-d2c6-4796-8ae6-039a05eeb888"
+          },
+          {
+            "name": "Sample Launch Signal",
+            "expression": "IF([Failed Inspections] > 0 || [Critical Readiness %] < 0.85, \"HOLD / REVIEW\", IF([High Risks] > 0, \"CONDITIONAL GO\", \"GO CANDIDATE\"))",
+            "lineageTag": "180e18a8-901d-4a98-82a9-fcf7b69c0454"
+          },
+          {
+            "name": "Remaining",
+            "expression": "IF(NOT ISBLANK([Latest Readiness %]),1-[Latest Readiness %])",
+            "formatString": "0.0%",
+            "lineageTag": "98a4f7f7-0bbc-4a6b-9111-9ea6120edc02"
+          },
+          {
+            "name": "Critical Remaining",
+            "expression": "IF(NOT ISBLANK([Critical Readiness %]),1-[Critical Readiness %])",
+            "formatString": "0.0%",
+            "lineageTag": "ce768b51-5941-4360-ac7c-c838c3f2ae71"
+          },
+          {
+            "name": "Six Flags",
+            "expression": "CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = \"D001\"))",
+            "formatString": "0.0%",
+            "lineageTag": "bd0c5e17-211c-4166-a677-1289b9e40098"
+          },
+          {
+            "name": "Aquarabia",
+            "expression": "CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = \"D002\"))",
+            "formatString": "0.0%",
+            "lineageTag": "04dd8ada-bec5-4421-b8a9-f32a11b59928"
+          },
+          {
+            "name": "Speed Park",
+            "expression": "CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = \"D003\"))",
+            "formatString": "0.0%",
+            "lineageTag": "779c9966-5e2e-4ffe-8263-27c56409dcbc"
+          },
+          {
+            "name": "Other destinations",
+            "expression": "CALCULATE([Latest Readiness %], KEEPFILTERS(NOT(DimDestination[DestinationID] IN {\"D001\",\"D002\",\"D003\"})))",
+            "formatString": "0.0%",
+            "lineageTag": "d0514851-2c75-4e71-834f-5e4e72990f99"
+          },
+          {
+            "name": "Risk count",
+            "expression": "COUNTROWS(FactRisk)",
+            "formatString": "0",
+            "lineageTag": "bb6907db-c1b3-4ebc-8f0c-e24a25c2ca1a"
+          },
+          {
+            "name": "Max probability",
+            "expression": "MAX(FactRisk[Probability])",
+            "lineageTag": "a9ed7ed5-7b9f-494f-982a-eaad457c03a4"
+          },
+          {
+            "name": "Max impact",
+            "expression": "MAX(FactRisk[Impact])",
+            "lineageTag": "dd8bfce2-713f-43b8-a63e-66b3e805ef88"
+          },
+          {
+            "name": "Insights",
+            "expression": "\"Training completed: \" & FORMAT([Training Completion %],\"0%\") & UNICHAR(10) & \"Blocked tasks: \" & FORMAT([Open Blockers],\"0\") & UNICHAR(10) & \"Open risks: \" & FORMAT([Open Risks],\"0\")",
+            "lineageTag": "47bc3035-44c4-44b2-b94f-46ee3ff04d6a"
+          },
+          {
+            "name": "Assigned",
+            "expression": "SUM(FactTraining[Assigned])",
+            "formatString": "#,0",
+            "lineageTag": "2e5bccb4-b132-45cf-8486-0a33ed48abcd"
+          },
+          {
+            "name": "Completed",
+            "expression": "SUM(FactTraining[Completed])",
+            "formatString": "#,0",
+            "lineageTag": "e6671d93-e585-44d1-b8e2-32491b3ce726"
+          },
+          {
+            "name": "Planned FTE",
+            "expression": "SUM(FactResource[PlannedFTE])",
+            "formatString": "#,0",
+            "lineageTag": "96a41a34-9327-4a90-a537-ccfacb5490d3"
+          },
+          {
+            "name": "Available FTE",
+            "expression": "SUM(FactResource[AvailableFTE])",
+            "formatString": "#,0",
+            "lineageTag": "c52c19f1-22f0-4304-8a87-d0d8b8a63a83"
+          },
+          {
+            "name": "Open risk cells",
+            "expression": "CALCULATE(COUNTROWS(FactRisk),FactRisk[RiskStatus] <> \"Closed\")",
+            "formatString": "#,0",
+            "lineageTag": "2dd573d6-bc02-4795-b1a0-432dd496d1f9"
+          },
+          {
+            "name": "Dependency links",
+            "expression": "COUNTROWS(FactDependency)",
+            "formatString": "#,0",
+            "lineageTag": "850c541e-e7a7-4379-a974-69d329a6b214"
+          },
+          {
+            "name": "Cell 1 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0",
+            "lineageTag": "fc803279-f282-4b9c-b506-2235646d40ca"
+          },
+          {
+            "name": "Cell 1 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0",
+            "lineageTag": "9dd51fd1-2016-4ec2-a5e0-e4b98dac47d3"
+          },
+          {
+            "name": "Cell 1 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0",
+            "lineageTag": "7d3a38dd-72ce-4ad6-bb53-37740f44fd26"
+          },
+          {
+            "name": "Cell 1 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0",
+            "lineageTag": "437fb644-ab78-4025-b9d2-2fbf6c8de202"
+          },
+          {
+            "name": "Cell 1 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0",
+            "lineageTag": "a1fa27c9-a6c7-4f7a-9641-042d4a53e114"
+          },
+          {
+            "name": "Cell 2 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0",
+            "lineageTag": "477ea1d0-a4ff-4663-9d60-a1a26d202af0"
+          },
+          {
+            "name": "Cell 2 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0",
+            "lineageTag": "aec69f3c-ebcf-4af9-a5c9-33a8301111ad"
+          },
+          {
+            "name": "Cell 2 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0",
+            "lineageTag": "d12f07d9-e7c7-48ea-9f7c-4d81313d1dfd"
+          },
+          {
+            "name": "Cell 2 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0",
+            "lineageTag": "49a3ed69-a1fe-410d-b244-6dc9b301b520"
+          },
+          {
+            "name": "Cell 2 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0",
+            "lineageTag": "64dab7e9-b855-45c3-abbb-9ed1185fd399"
+          },
+          {
+            "name": "Cell 3 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0",
+            "lineageTag": "372869e7-ac6a-4096-a7c6-47802701e80d"
+          },
+          {
+            "name": "Cell 3 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0",
+            "lineageTag": "7a4e86da-79cf-4752-96f0-7e32fe828320"
+          },
+          {
+            "name": "Cell 3 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0",
+            "lineageTag": "d80790f1-bae1-4d7f-9c21-051466b4d3c8"
+          },
+          {
+            "name": "Cell 3 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0",
+            "lineageTag": "c50e3f94-2db7-46df-b872-37c1f07048c0"
+          },
+          {
+            "name": "Cell 3 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0",
+            "lineageTag": "ea9bcacd-cc05-4873-9acb-8a4028617df8"
+          },
+          {
+            "name": "Cell 4 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0",
+            "lineageTag": "b17ed73b-7bf2-41b8-9e10-a35453d5176a"
+          },
+          {
+            "name": "Cell 4 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0",
+            "lineageTag": "c3fa7922-6ea2-4253-926c-5d297fff3570"
+          },
+          {
+            "name": "Cell 4 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0",
+            "lineageTag": "dde2d101-1eea-4d50-9926-9b1579d3c1ef"
+          },
+          {
+            "name": "Cell 4 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0",
+            "lineageTag": "68dfdf88-cbc4-41aa-9167-9f9d52148dc4"
+          },
+          {
+            "name": "Cell 4 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0",
+            "lineageTag": "4c08c653-a43a-4cf8-8bc6-8f03f4b88a90"
+          },
+          {
+            "name": "Cell 5 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0",
+            "lineageTag": "cb594459-f931-4f72-ac92-454e528b7ec0"
+          },
+          {
+            "name": "Cell 5 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0",
+            "lineageTag": "e3f64197-9f98-49b2-a1ee-cda7ae8e1417"
+          },
+          {
+            "name": "Cell 5 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0",
+            "lineageTag": "d5cd3200-01c6-47bc-9640-f241e4cec7ca"
+          },
+          {
+            "name": "Cell 5 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0",
+            "lineageTag": "10336fb5-13fd-466a-ab4a-5123d95cdfce"
+          },
+          {
+            "name": "Cell 5 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0",
+            "lineageTag": "9eda9663-6f30-49d4-9e22-a45df8f4857c"
+          },
+          {
+            "name": "All selected risks",
+            "expression": "COALESCE(COUNTROWS(FactRisk),0)",
+            "formatString": "#,0",
+            "lineageTag": "3b4c4479-8f15-4373-8928-6b15a7d994a2"
+          },
+          {
+            "name": "High selected risks",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[RiskScore]>=15)),0)",
+            "formatString": "#,0",
+            "lineageTag": "9c48b6fe-4901-45fc-affd-744438f67272"
+          },
+          {
+            "name": "Mean delay days",
+            "expression": "AVERAGE(FactRisk[PotentialDelayDays])",
+            "formatString": "0.0",
+            "lineageTag": "c126f4cb-80ef-4479-abf4-e961b7c52203"
+          },
+          {
+            "name": "Outstanding training",
+            "expression": "[Assigned]-[Completed]",
+            "formatString": "#,0",
+            "lineageTag": "1a61afbb-dc95-4bf8-bd32-ee6b81eab688"
+          },
+          {
+            "name": "Staff coverage",
+            "expression": "DIVIDE([Available FTE],[Planned FTE])",
+            "formatString": "0.0%",
+            "lineageTag": "50e9fd43-285a-45c6-a0e3-adb9db38d834"
+          },
+          {
+            "name": "Other open risks",
+            "expression": "MAX(0,COALESCE([Open Risks],0)-COALESCE([High Risks],0))",
+            "formatString": "#,0",
+            "lineageTag": "c3d494b2-167b-44aa-8012-b9144ecc67d5"
+          },
+          {
+            "name": "Other tasks",
+            "expression": "MAX(0,COALESCE([Tasks],0)-COALESCE([Open Blockers],0))",
+            "formatString": "#,0",
+            "lineageTag": "0117b918-8f96-4032-bd8a-f6f9a7c6e8b6"
+          },
+          {
+            "name": "Training remaining %",
+            "expression": "IF(NOT ISBLANK([Training Completion %]),1-[Training Completion %])",
+            "formatString": "0.0%",
+            "lineageTag": "8a2aea07-4072-436c-9d82-daab10ea6c22"
+          },
+          {
+            "name": "Monthly Closing Readiness %",
+            "expression": [
+              "",
+              "VAR LastSnapshot = MAX('FactReadinessWeekly'[SnapshotDate])",
+              "RETURN",
+              "    IF(",
+              "        NOT ISBLANK(LastSnapshot),",
+              "        CALCULATE(",
+              "            [Weighted Readiness %],",
+              "            'FactReadinessWeekly'[SnapshotDate] = LastSnapshot",
+              "        )",
+              "    )"
+            ],
+            "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %",
+            "lineageTag": "70844f12-1520-4958-94bb-810163e3f206"
+          },
+          {
+            "name": "Last Readiness Label",
+            "expression": [
+              "",
+              "VAR CurrentMonth =",
+              "    SELECTEDVALUE('FactReadinessWeekly'[Readiness Month])",
+              "VAR LastVisibleMonth =",
+              "    CALCULATE(",
+              "        MAX('FactReadinessWeekly'[Readiness Month]),",
+              "        ALLSELECTED(",
+              "            'FactReadinessWeekly'[Readiness Month Label],",
+              "            'FactReadinessWeekly'[Readiness Month]",
+              "        )",
+              "    )",
+              "RETURN",
+              "    IF(CurrentMonth = LastVisibleMonth, [Monthly Closing Readiness %])"
+            ],
+            "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %",
+            "lineageTag": "b516b77c-1af4-4b9c-9106-6f19e10e05cb"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactReadinessWeekly",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblFactReadinessWeekly\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"SnapshotDate\", type date}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"ReadinessPct\", Int64.Type}, {\"OpenIssues\", Int64.Type}, {\"CriticalIssues\", Int64.Type}})",
+                "in",
+                "    Table.AddColumn(Typed, \"Week ending (ISO)\", each Date.ToText([SnapshotDate], [Format=\"yyyy-MM-dd\", Culture=\"en-US\"]), type text)"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactResource",
+        "columns": [
+          {
+            "name": "ResourceID",
+            "dataType": "string",
+            "lineageTag": "ad3c067d-5fcc-4663-8118-58b3ae535292",
+            "sourceColumn": "ResourceID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "lineageTag": "525cfb4f-4406-4e16-98f0-bfe380010cdc",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "lineageTag": "abf910df-8b23-4034-8e50-cb6478842a88",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PlannedFTE",
+            "dataType": "int64",
+            "lineageTag": "e46ad519-a7cd-4f44-a3c3-33b9336ef9e2",
+            "sourceColumn": "PlannedFTE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AvailableFTE",
+            "dataType": "int64",
+            "lineageTag": "38973295-051a-436a-bbd4-69134813c9d4",
+            "sourceColumn": "AvailableFTE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthlyBudgetSAR",
+            "dataType": "int64",
+            "lineageTag": "c0f55005-8044-47ad-969f-272ae49d2115",
+            "sourceColumn": "MonthlyBudgetSAR",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "1d6c7ba0-d933-4115-adff-2ea6b233c861",
+        "partitions": [
+          {
+            "name": "FactResource",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblFactResource\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"ResourceID\", type text}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"PlannedFTE\", Int64.Type}, {\"AvailableFTE\", Int64.Type}, {\"MonthlyBudgetSAR\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactRisk",
+        "columns": [
+          {
+            "name": "RiskID",
+            "dataType": "string",
+            "lineageTag": "b853e488-72ef-4523-b8ae-5f48e9a5fb37",
+            "sourceColumn": "RiskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TaskID",
+            "dataType": "string",
+            "lineageTag": "15d68a33-d9ee-491e-ada5-9f3cec2d56d8",
+            "sourceColumn": "TaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "lineageTag": "2dc6c2e1-9721-4873-9b31-cc6914d7c1c3",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "lineageTag": "5b681f3f-1b8e-4715-8d1a-19ae4a3c0abe",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RiskDescription",
+            "dataType": "string",
+            "lineageTag": "d3213980-f408-4c01-8040-c6a4cb726d3e",
+            "sourceColumn": "RiskDescription",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Probability",
+            "dataType": "int64",
+            "lineageTag": "e1112c0b-43a5-4fa9-8b7a-e7ffb71f6091",
+            "sourceColumn": "Probability",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Impact",
+            "dataType": "int64",
+            "lineageTag": "bdba3dff-aa7a-42b2-94ba-f4cda39cbd2e",
+            "sourceColumn": "Impact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RiskScore",
+            "dataType": "int64",
+            "lineageTag": "8583fee9-e1af-422a-87c0-9efb1b1ae403",
+            "sourceColumn": "RiskScore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RiskStatus",
+            "dataType": "string",
+            "lineageTag": "d69d1b92-1a3b-4de7-9ccf-e2c5802b7694",
+            "sourceColumn": "RiskStatus",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IdentifiedDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "06ebbdc5-8306-4a91-b2d6-a24f7c14101d",
+            "sourceColumn": "IdentifiedDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Owner",
+            "dataType": "string",
+            "lineageTag": "df7443b5-57ad-490b-8d6a-49a52d49edeb",
+            "sourceColumn": "Owner",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PotentialDelayDays",
+            "dataType": "int64",
+            "lineageTag": "0697cf90-c54a-42c8-9047-e5f6839cc9e6",
+            "sourceColumn": "PotentialDelayDays",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Risk level",
+            "dataType": "string",
+            "expression": "SWITCH(TRUE(), FactRisk[RiskScore]>=15,\"High\",FactRisk[RiskScore]>=5,\"Medium\",\"Low\")",
+            "lineageTag": "f8f6beba-0f93-475f-adde-92586d5b8ef5",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "61e2fa19-0e17-440b-9029-dd27e5a4e4ba",
+        "partitions": [
+          {
+            "name": "FactRisk",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblFactRisk\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"RiskID\", type text}, {\"TaskID\", type text}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"RiskDescription\", type text}, {\"Probability\", Int64.Type}, {\"Impact\", Int64.Type}, {\"RiskScore\", Int64.Type}, {\"RiskStatus\", type text}, {\"IdentifiedDate\", type date}, {\"Owner\", type text}, {\"PotentialDelayDays\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactTask",
+        "columns": [
+          {
+            "name": "TaskID",
+            "dataType": "string",
+            "lineageTag": "639c567b-757d-4864-9472-71c1e827156b",
+            "sourceColumn": "TaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetID",
+            "dataType": "string",
+            "lineageTag": "f3057f64-8d36-4a3e-a7df-071e9d0aafe1",
+            "sourceColumn": "AssetID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "lineageTag": "d1764888-4762-4c15-9016-538749bf755e",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "lineageTag": "a3f74b51-88fc-4316-a60f-9caf602aaf46",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PhaseID",
+            "dataType": "string",
+            "lineageTag": "794c3481-322a-4d7c-8df9-27c267091121",
+            "sourceColumn": "PhaseID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TaskName",
+            "dataType": "string",
+            "lineageTag": "b06722e3-7a19-4b51-8d0d-8def9fa22723",
+            "sourceColumn": "TaskName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DueDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "2d6fc317-9b5c-4ee7-b6c3-bead4d6b54f6",
+            "sourceColumn": "DueDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProgressPct",
+            "dataType": "int64",
+            "lineageTag": "0f397726-942d-45ed-889c-562ad25cc304",
+            "sourceColumn": "ProgressPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "lineageTag": "5b974896-8069-457b-8d39-c95d7715f80f",
+            "sourceColumn": "Status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Priority",
+            "dataType": "string",
+            "lineageTag": "fdc46f18-2f32-402c-a26d-31136a26f1d9",
+            "sourceColumn": "Priority",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VendorID",
+            "dataType": "string",
+            "lineageTag": "e9b18062-e194-4b00-b631-2601ec85a907",
+            "sourceColumn": "VendorID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PlannedHours",
+            "dataType": "int64",
+            "lineageTag": "a3cbf558-9711-482f-8912-cc2a489025b8",
+            "sourceColumn": "PlannedHours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ActualHours",
+            "dataType": "int64",
+            "lineageTag": "b2e6ddf3-fe66-4b95-82d6-891e0f3f7f21",
+            "sourceColumn": "ActualHours",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "fb378b62-58f2-44dc-af39-0891438856b5",
+        "partitions": [
+          {
+            "name": "FactTask",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblFactTask\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"TaskID\", type text}, {\"AssetID\", type text}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"PhaseID\", type text}, {\"TaskName\", type text}, {\"DueDate\", type date}, {\"ProgressPct\", Int64.Type}, {\"Status\", type text}, {\"Priority\", type text}, {\"VendorID\", type text}, {\"PlannedHours\", Int64.Type}, {\"ActualHours\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactTraining",
+        "columns": [
+          {
+            "name": "TrainingID",
+            "dataType": "string",
+            "lineageTag": "3cccf924-508c-4a95-93bd-4546193ff5e2",
+            "sourceColumn": "TrainingID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetID",
+            "dataType": "string",
+            "lineageTag": "3e194a1f-092a-4215-8e20-3b963bc66136",
+            "sourceColumn": "AssetID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "lineageTag": "bcc0a087-cc28-4d4e-8e7e-09a3541b0ce1",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Role",
+            "dataType": "string",
+            "lineageTag": "194650d7-7e89-471f-8565-4ccfabaad346",
+            "sourceColumn": "Role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Assigned",
+            "dataType": "int64",
+            "lineageTag": "f6e5ca5c-1df3-44a9-9d8d-ce36ad61ee5e",
+            "sourceColumn": "Assigned",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Completed",
+            "dataType": "int64",
+            "lineageTag": "b8de6437-8ff6-4d81-93c5-a5d94323ccfd",
+            "sourceColumn": "Completed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Deadline",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "f8ef45db-b468-4397-b497-dce0ea17eda5",
+            "sourceColumn": "Deadline",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "2615f71f-2fe6-4b75-a774-9202ea06f6c0",
+        "partitions": [
+          {
+            "name": "FactTraining",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),",
+                "    Rows = Book{[Item=\"tblFactTraining\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"TrainingID\", type text}, {\"AssetID\", type text}, {\"DestinationID\", type text}, {\"Role\", type text}, {\"Assigned\", Int64.Type}, {\"Completed\", Int64.Type}, {\"Deadline\", type date}})",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_c4d8e717-ed7a-4cbe-8a9d-4d55f7b3892c",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "ada3b542-7c65-454f-9fe9-b83113310359",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "6b3ce1a7-61a2-4ab2-8ba0-f9290c87a358",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "d0defabe-2e17-40a9-8af2-dd87057c4e69",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "b11a8cbc-e701-4c33-bb1f-0f06753cd88b",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "8d9ecf1e-4d55-4933-883a-ff9f3b421bc3",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "196c4927-1458-4f17-9766-7bbac21a8d45",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "18fdcb33-1121-4350-bcdb-67f87d828d32",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "cb09acec-797a-4cda-96d0-9c5bf63cda39",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "7717eb9e-503f-4eb1-911e-a9c612bb1e00",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "03243882-c091-4588-9e6b-403895222552",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "e64e431b-a37f-4e35-8fd1-ccba4a8c9f81",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "4d57a551-74cc-4237-859a-b58b876ac7d4"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "ddb58556-404d-472c-b33a-97c4a2717e8a",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_c4d8e717-ed7a-4cbe-8a9d-4d55f7b3892c",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_4ab6f4de-7339-44b1-9c4a-019414c5cf7d",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "d24cabc4-062c-4fec-89cb-ea0f4c46986b",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "2faf143d-3b8f-4008-afb7-44f6b1a80dc5",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "41693c88-d154-417c-adf4-63edbfbf72b8",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "42a39e75-309d-4ec6-8ba3-995c0c035981",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "546648d1-f16a-42e2-8ddc-ef3a9730877e",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "e989c331-39b0-4b0e-bd7c-60161902a7df",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "3c5eedb4-2ebd-478d-ad20-f5ff4896145b",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "41717e9a-7227-4981-8df0-26491383cb09",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "fd23b295-0bc9-4175-a0b4-c6b342a0fee7",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "ecb310e4-9168-4561-a5f7-7153756d02cb",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "7c178035-89c5-40eb-b978-076edb7ea31d",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "4d97b06f-eff2-45bb-b0eb-655616de03e1"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "a822ebef-3389-44ee-83a0-22e61a79c9e9",
+        "partitions": [
+          {
+            "name": "LocalDateTable_4ab6f4de-7339-44b1-9c4a-019414c5cf7d",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('DimDate'[Date])), 1, 1), Date(Year(MAX('DimDate'[Date])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      },
+      {
+        "name": "LocalDateTable_74cddaa1-58e7-443d-a1de-d9ba33cd6783",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "da3a9fc1-4468-4eab-97fd-6cbda8d9311d",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "2771d082-cae1-40f5-925d-06f7911bf4a4",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "d1bca2c3-8190-4410-b23c-a599c9be2b0d",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "735d5cd5-36e1-4f7f-bb4a-b225b7e9f9cd",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "9a2f20fb-8a4e-4339-bd9a-22ad63a398b6",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "d7b09395-1c32-4a19-a6e1-1be5226ec45f",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "1f76c6b9-3904-4f60-9b54-e6c92f3ca58f",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "d1d7040d-be95-4aa1-b540-90011e5666c3",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "23163e53-c371-4acb-a593-75e758df0f61",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "0f3cd563-b3c4-4494-88e8-a99ca7955b01",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "9f48a4fe-faae-4f27-acef-d9aebffef935",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "a3e94dcf-97f7-4732-8032-d513a306bd9f"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "af7431ba-69b7-4812-a051-1432c4815691",
+        "partitions": [
+          {
+            "name": "LocalDateTable_74cddaa1-58e7-443d-a1de-d9ba33cd6783",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('FactReadinessWeekly'[Readiness Month])), 1, 1), Date(Year(MAX('FactReadinessWeekly'[Readiness Month])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      }
+    ]
+  }
+}

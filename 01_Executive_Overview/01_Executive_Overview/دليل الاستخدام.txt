@@ -1,0 +1,7 @@
+﻿Executive Overview
+الغرض: الجاهزية والمخاطر والمهام المتوقفة والتدريب.
+اضبط الصفحة 1920 × 1080 ثم حمّل الصورة من Canvas عبر Design > Page background واضبط Transparency = 0%.
+من Design > Import theme اختر ملف PowerBI_theme.json. من Insert > Image أدرج ما تحتاجه من Artwork وIcons وStatus.
+Preview: المعاينة المعتمدة لاختيار توزيع العناصر؛ بعض التفاصيل فيها توضيحية.
+Charts: رسم ثابت من بيانات Excel الحالية. للتفاعل مع الفلاتر أنشئ الرسم من جداول FactReadinessWeekly وDimWorkstream.
+بيانات الملف تجريبية.

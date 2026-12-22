@@ -1,0 +1,31 @@
+table DimDestination
+	lineageTag: eb1ba55b-4ec7-4d0d-87e7-ac1cbad3959a
+
+	column DestinationID
+		dataType: string
+		lineageTag: e9c57d83-8685-4447-89a6-dd7cfa0e13b2
+		summarizeBy: none
+		sourceColumn: DestinationID
+
+	column DestinationName
+		dataType: string
+		lineageTag: 2aba612b-8354-41b8-80c5-90e055c73401
+		summarizeBy: none
+		sourceColumn: DestinationName
+
+	column DestinationType
+		dataType: string
+		lineageTag: 01ea36e7-b071-4622-9cb4-e4aa141101ef
+		summarizeBy: none
+		sourceColumn: DestinationType
+
+	partition DimDestination = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblDimDestination", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"DestinationID", type text}, {"DestinationName", type text}, {"DestinationType", type text}})
+				in
+				    Typed
+

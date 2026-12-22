@@ -1,0 +1,49 @@
+table FactResource
+	lineageTag: 1d6c7ba0-d933-4115-adff-2ea6b233c861
+
+	column ResourceID
+		dataType: string
+		lineageTag: ad3c067d-5fcc-4663-8118-58b3ae535292
+		summarizeBy: none
+		sourceColumn: ResourceID
+
+	column DestinationID
+		dataType: string
+		lineageTag: 525cfb4f-4406-4e16-98f0-bfe380010cdc
+		summarizeBy: none
+		sourceColumn: DestinationID
+
+	column WorkstreamID
+		dataType: string
+		lineageTag: abf910df-8b23-4034-8e50-cb6478842a88
+		summarizeBy: none
+		sourceColumn: WorkstreamID
+
+	column PlannedFTE
+		dataType: int64
+		lineageTag: e46ad519-a7cd-4f44-a3c3-33b9336ef9e2
+		summarizeBy: none
+		sourceColumn: PlannedFTE
+
+	column AvailableFTE
+		dataType: int64
+		lineageTag: 38973295-051a-436a-bbd4-69134813c9d4
+		summarizeBy: none
+		sourceColumn: AvailableFTE
+
+	column MonthlyBudgetSAR
+		dataType: int64
+		lineageTag: c0f55005-8044-47ad-969f-272ae49d2115
+		summarizeBy: none
+		sourceColumn: MonthlyBudgetSAR
+
+	partition FactResource = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblFactResource", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"ResourceID", type text}, {"DestinationID", type text}, {"WorkstreamID", type text}, {"PlannedFTE", Int64.Type}, {"AvailableFTE", Int64.Type}, {"MonthlyBudgetSAR", Int64.Type}})
+				in
+				    Typed
+

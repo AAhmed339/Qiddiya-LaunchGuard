@@ -1,0 +1,21 @@
+# Power BI local settings and caches (machine-specific, can be large)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+*.tmp
+
+# Office lock files and OS metadata
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Credentials must never be committed
+.env
+*.pem
+*.key

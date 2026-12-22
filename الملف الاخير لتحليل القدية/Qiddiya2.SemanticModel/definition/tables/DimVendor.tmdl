@@ -1,0 +1,31 @@
+table DimVendor
+	lineageTag: d40624d9-f2f5-46b0-88a0-a2e4a5b4bce2
+
+	column VendorID
+		dataType: string
+		lineageTag: 74be0078-da5b-4ce2-afc8-7fe2f931f5df
+		summarizeBy: none
+		sourceColumn: VendorID
+
+	column VendorName
+		dataType: string
+		lineageTag: a4eb5937-8af5-45e7-878a-a8c16f280603
+		summarizeBy: none
+		sourceColumn: VendorName
+
+	column Specialty
+		dataType: string
+		lineageTag: 73f531e5-3240-48ff-a1ae-91e5cb6a83fb
+		summarizeBy: none
+		sourceColumn: Specialty
+
+	partition DimVendor = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblDimVendor", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"VendorID", type text}, {"VendorName", type text}, {"Specialty", type text}})
+				in
+				    Typed
+

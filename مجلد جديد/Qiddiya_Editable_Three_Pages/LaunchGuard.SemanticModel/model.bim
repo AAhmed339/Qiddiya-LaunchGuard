@@ -1,0 +1,1375 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimAsset",
+        "columns": [
+          {
+            "name": "AssetID",
+            "dataType": "string",
+            "sourceColumn": "AssetID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetName",
+            "dataType": "string",
+            "sourceColumn": "AssetName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetType",
+            "dataType": "string",
+            "sourceColumn": "AssetType",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Criticality",
+            "dataType": "string",
+            "sourceColumn": "Criticality",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TargetDate",
+            "dataType": "dateTime",
+            "sourceColumn": "TargetDate",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimAsset",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblDimAsset\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"AssetID\", type text}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"AssetName\", type text}, {\"AssetType\", type text}, {\"Criticality\", type text}, {\"TargetDate\", type date}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNumber",
+            "dataType": "int64",
+            "sourceColumn": "MonthNumber",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ISOWeek",
+            "dataType": "int64",
+            "sourceColumn": "ISOWeek",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "sourceColumn": "DayName",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblDimDate\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"Date\", type date}, {\"Year\", Int64.Type}, {\"MonthNumber\", Int64.Type}, {\"MonthName\", type text}, {\"ISOWeek\", Int64.Type}, {\"DayName\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDestination",
+        "columns": [
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationName",
+            "dataType": "string",
+            "sourceColumn": "DestinationName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationType",
+            "dataType": "string",
+            "sourceColumn": "DestinationType",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDestination",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblDimDestination\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"DestinationID\", type text}, {\"DestinationName\", type text}, {\"DestinationType\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimPhase",
+        "columns": [
+          {
+            "name": "PhaseID",
+            "dataType": "string",
+            "sourceColumn": "PhaseID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PhaseName",
+            "dataType": "string",
+            "sourceColumn": "PhaseName",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPhase",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblDimPhase\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"PhaseID\", type text}, {\"PhaseName\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimScenario",
+        "columns": [
+          {
+            "name": "ScenarioID",
+            "dataType": "string",
+            "sourceColumn": "ScenarioID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ScenarioName",
+            "dataType": "string",
+            "sourceColumn": "ScenarioName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TrainingBoostPct",
+            "dataType": "int64",
+            "sourceColumn": "TrainingBoostPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SafetyBoostPct",
+            "dataType": "int64",
+            "sourceColumn": "SafetyBoostPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ICTBoostPct",
+            "dataType": "int64",
+            "sourceColumn": "ICTBoostPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ExtraShift",
+            "dataType": "int64",
+            "sourceColumn": "ExtraShift",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimScenario",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblDimScenario\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"ScenarioID\", type text}, {\"ScenarioName\", type text}, {\"TrainingBoostPct\", Int64.Type}, {\"SafetyBoostPct\", Int64.Type}, {\"ICTBoostPct\", Int64.Type}, {\"ExtraShift\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimVendor",
+        "columns": [
+          {
+            "name": "VendorID",
+            "dataType": "string",
+            "sourceColumn": "VendorID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VendorName",
+            "dataType": "string",
+            "sourceColumn": "VendorName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Specialty",
+            "dataType": "string",
+            "sourceColumn": "Specialty",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimVendor",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblDimVendor\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"VendorID\", type text}, {\"VendorName\", type text}, {\"Specialty\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimWorkstream",
+        "columns": [
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamName",
+            "dataType": "string",
+            "sourceColumn": "WorkstreamName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WeightPercent",
+            "dataType": "int64",
+            "sourceColumn": "WeightPercent",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimWorkstream",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblDimWorkstream\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"WorkstreamID\", type text}, {\"WorkstreamName\", type text}, {\"WeightPercent\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactDependency",
+        "columns": [
+          {
+            "name": "DependencyID",
+            "dataType": "string",
+            "sourceColumn": "DependencyID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PredecessorTaskID",
+            "dataType": "string",
+            "sourceColumn": "PredecessorTaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SuccessorTaskID",
+            "dataType": "string",
+            "sourceColumn": "SuccessorTaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DependencyType",
+            "dataType": "string",
+            "sourceColumn": "DependencyType",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LagDays",
+            "dataType": "int64",
+            "sourceColumn": "LagDays",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactDependency",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblFactDependency\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"DependencyID\", type text}, {\"PredecessorTaskID\", type text}, {\"SuccessorTaskID\", type text}, {\"DependencyType\", type text}, {\"LagDays\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactInspection",
+        "columns": [
+          {
+            "name": "InspectionID",
+            "dataType": "string",
+            "sourceColumn": "InspectionID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TaskID",
+            "dataType": "string",
+            "sourceColumn": "TaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetID",
+            "dataType": "string",
+            "sourceColumn": "AssetID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "InspectionDate",
+            "dataType": "dateTime",
+            "sourceColumn": "InspectionDate",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Result",
+            "dataType": "string",
+            "sourceColumn": "Result",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Score",
+            "dataType": "int64",
+            "sourceColumn": "Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Inspector",
+            "dataType": "string",
+            "sourceColumn": "Inspector",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactInspection",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblFactInspection\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"InspectionID\", type text}, {\"TaskID\", type text}, {\"AssetID\", type text}, {\"InspectionDate\", type date}, {\"Result\", type text}, {\"Score\", Int64.Type}, {\"Inspector\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactReadinessWeekly",
+        "columns": [
+          {
+            "name": "SnapshotDate",
+            "dataType": "dateTime",
+            "sourceColumn": "SnapshotDate",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReadinessPct",
+            "dataType": "int64",
+            "sourceColumn": "ReadinessPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OpenIssues",
+            "dataType": "int64",
+            "sourceColumn": "OpenIssues",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CriticalIssues",
+            "dataType": "int64",
+            "sourceColumn": "CriticalIssues",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Week ending (ISO)",
+            "dataType": "string",
+            "sourceColumn": "Week ending (ISO)",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactReadinessWeekly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblFactReadinessWeekly\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"SnapshotDate\", type date}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"ReadinessPct\", Int64.Type}, {\"OpenIssues\", Int64.Type}, {\"CriticalIssues\", Int64.Type}})",
+                "in",
+                "    Table.AddColumn(Typed, \"Week ending (ISO)\", each Date.ToText([SnapshotDate], [Format=\"yyyy-MM-dd\", Culture=\"en-US\"]), type text)"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Tasks",
+            "expression": "COUNTROWS(FactTask)"
+          },
+          {
+            "name": "Assets",
+            "expression": "DISTINCTCOUNT(DimAsset[AssetID])"
+          },
+          {
+            "name": "Destinations",
+            "expression": "DISTINCTCOUNT(DimDestination[DestinationID])"
+          },
+          {
+            "name": "Latest Snapshot Date",
+            "expression": "MAX(FactReadinessWeekly[SnapshotDate])"
+          },
+          {
+            "name": "Weighted Readiness %",
+            "expression": "VAR WeightedPoints = SUMX(FactReadinessWeekly, FactReadinessWeekly[ReadinessPct] * RELATED(DimWorkstream[WeightPercent]))\nVAR WeightTotal = SUMX(FactReadinessWeekly, RELATED(DimWorkstream[WeightPercent]))\nRETURN DIVIDE(WeightedPoints, WeightTotal * 100)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Latest Readiness %",
+            "expression": "VAR LatestWeekDate = MAX(FactReadinessWeekly[SnapshotDate])\nRETURN CALCULATE([Weighted Readiness %], KEEPFILTERS(FactReadinessWeekly[SnapshotDate] = LatestWeekDate))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Critical Readiness %",
+            "expression": "VAR LatestWeekDate = MAX(FactReadinessWeekly[SnapshotDate])\nRETURN CALCULATE([Weighted Readiness %], KEEPFILTERS(FactReadinessWeekly[SnapshotDate] = LatestWeekDate), KEEPFILTERS(DimWorkstream[WorkstreamName] = \"Safety & Compliance\"))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Open Risks",
+            "expression": "CALCULATE(COUNTROWS(FactRisk), FactRisk[RiskStatus] <> \"Closed\")"
+          },
+          {
+            "name": "High Risks",
+            "expression": "CALCULATE(COUNTROWS(FactRisk), FactRisk[RiskScore] >= 15, FactRisk[RiskStatus] <> \"Closed\")"
+          },
+          {
+            "name": "Open Blockers",
+            "expression": "CALCULATE(COUNTROWS(FactTask), FactTask[Status] = \"Blocked\")"
+          },
+          {
+            "name": "Failed Inspections",
+            "expression": "CALCULATE(COUNTROWS(FactInspection), FactInspection[Result] = \"Failed\")"
+          },
+          {
+            "name": "Training Completion %",
+            "expression": "DIVIDE(SUM(FactTraining[Completed]), SUM(FactTraining[Assigned]), 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Net Resource Gap FTE",
+            "expression": "SUM(FactResource[PlannedFTE]) - SUM(FactResource[AvailableFTE])"
+          },
+          {
+            "name": "Risk-Weighted Delay Days (Sample Proxy)",
+            "expression": "VAR OpenRiskRows = FILTER(FactRisk, FactRisk[RiskStatus] <> \"Closed\")\nRETURN DIVIDE(SUMX(OpenRiskRows, FactRisk[PotentialDelayDays] * FactRisk[RiskScore]), SUMX(OpenRiskRows, FactRisk[RiskScore]), 0)"
+          },
+          {
+            "name": "Sample Launch Signal",
+            "expression": "IF([Failed Inspections] > 0 || [Critical Readiness %] < 0.85, \"HOLD / REVIEW\", IF([High Risks] > 0, \"CONDITIONAL GO\", \"GO CANDIDATE\"))"
+          },
+          {
+            "name": "Remaining",
+            "expression": "IF(NOT ISBLANK([Latest Readiness %]),1-[Latest Readiness %])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Critical Remaining",
+            "expression": "IF(NOT ISBLANK([Critical Readiness %]),1-[Critical Readiness %])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Six Flags",
+            "expression": "CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = \"D001\"))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Aquarabia",
+            "expression": "CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = \"D002\"))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Speed Park",
+            "expression": "CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = \"D003\"))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Other destinations",
+            "expression": "CALCULATE([Latest Readiness %], KEEPFILTERS(NOT(DimDestination[DestinationID] IN {\"D001\",\"D002\",\"D003\"})))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Risk count",
+            "expression": "COUNTROWS(FactRisk)",
+            "formatString": "0"
+          },
+          {
+            "name": "Max probability",
+            "expression": "MAX(FactRisk[Probability])"
+          },
+          {
+            "name": "Max impact",
+            "expression": "MAX(FactRisk[Impact])"
+          },
+          {
+            "name": "Insights",
+            "expression": "\"Training completed: \" & FORMAT([Training Completion %],\"0%\") & UNICHAR(10) & \"Blocked tasks: \" & FORMAT([Open Blockers],\"0\") & UNICHAR(10) & \"Open risks: \" & FORMAT([Open Risks],\"0\")"
+          },
+          {
+            "name": "Assigned",
+            "expression": "SUM(FactTraining[Assigned])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Completed",
+            "expression": "SUM(FactTraining[Completed])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Planned FTE",
+            "expression": "SUM(FactResource[PlannedFTE])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Available FTE",
+            "expression": "SUM(FactResource[AvailableFTE])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Open risk cells",
+            "expression": "CALCULATE(COUNTROWS(FactRisk),FactRisk[RiskStatus] <> \"Closed\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Dependency links",
+            "expression": "COUNTROWS(FactDependency)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 1 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 1 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 1 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 1 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 1 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 2 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 2 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 2 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 2 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 2 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 3 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 3 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 3 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 3 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 3 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 4 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 4 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 4 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 4 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 4 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 5 1",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=1)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 5 2",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=2)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 5 3",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=3)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 5 4",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=4)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cell 5 5",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=5)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "All selected risks",
+            "expression": "COALESCE(COUNTROWS(FactRisk),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "High selected risks",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[RiskScore]>=15)),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Mean delay days",
+            "expression": "AVERAGE(FactRisk[PotentialDelayDays])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Outstanding training",
+            "expression": "[Assigned]-[Completed]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Staff coverage",
+            "expression": "DIVIDE([Available FTE],[Planned FTE])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "FactResource",
+        "columns": [
+          {
+            "name": "ResourceID",
+            "dataType": "string",
+            "sourceColumn": "ResourceID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PlannedFTE",
+            "dataType": "int64",
+            "sourceColumn": "PlannedFTE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AvailableFTE",
+            "dataType": "int64",
+            "sourceColumn": "AvailableFTE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthlyBudgetSAR",
+            "dataType": "int64",
+            "sourceColumn": "MonthlyBudgetSAR",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactResource",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblFactResource\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"ResourceID\", type text}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"PlannedFTE\", Int64.Type}, {\"AvailableFTE\", Int64.Type}, {\"MonthlyBudgetSAR\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactRisk",
+        "columns": [
+          {
+            "name": "RiskID",
+            "dataType": "string",
+            "sourceColumn": "RiskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TaskID",
+            "dataType": "string",
+            "sourceColumn": "TaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RiskDescription",
+            "dataType": "string",
+            "sourceColumn": "RiskDescription",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Probability",
+            "dataType": "int64",
+            "sourceColumn": "Probability",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Impact",
+            "dataType": "int64",
+            "sourceColumn": "Impact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RiskScore",
+            "dataType": "int64",
+            "sourceColumn": "RiskScore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RiskStatus",
+            "dataType": "string",
+            "sourceColumn": "RiskStatus",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IdentifiedDate",
+            "dataType": "dateTime",
+            "sourceColumn": "IdentifiedDate",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Owner",
+            "dataType": "string",
+            "sourceColumn": "Owner",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PotentialDelayDays",
+            "dataType": "int64",
+            "sourceColumn": "PotentialDelayDays",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactRisk",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblFactRisk\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"RiskID\", type text}, {\"TaskID\", type text}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"RiskDescription\", type text}, {\"Probability\", Int64.Type}, {\"Impact\", Int64.Type}, {\"RiskScore\", Int64.Type}, {\"RiskStatus\", type text}, {\"IdentifiedDate\", type date}, {\"Owner\", type text}, {\"PotentialDelayDays\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactTask",
+        "columns": [
+          {
+            "name": "TaskID",
+            "dataType": "string",
+            "sourceColumn": "TaskID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetID",
+            "dataType": "string",
+            "sourceColumn": "AssetID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WorkstreamID",
+            "dataType": "string",
+            "sourceColumn": "WorkstreamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PhaseID",
+            "dataType": "string",
+            "sourceColumn": "PhaseID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TaskName",
+            "dataType": "string",
+            "sourceColumn": "TaskName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DueDate",
+            "dataType": "dateTime",
+            "sourceColumn": "DueDate",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "ProgressPct",
+            "dataType": "int64",
+            "sourceColumn": "ProgressPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Priority",
+            "dataType": "string",
+            "sourceColumn": "Priority",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VendorID",
+            "dataType": "string",
+            "sourceColumn": "VendorID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PlannedHours",
+            "dataType": "int64",
+            "sourceColumn": "PlannedHours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ActualHours",
+            "dataType": "int64",
+            "sourceColumn": "ActualHours",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactTask",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblFactTask\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"TaskID\", type text}, {\"AssetID\", type text}, {\"DestinationID\", type text}, {\"WorkstreamID\", type text}, {\"PhaseID\", type text}, {\"TaskName\", type text}, {\"DueDate\", type date}, {\"ProgressPct\", Int64.Type}, {\"Status\", type text}, {\"Priority\", type text}, {\"VendorID\", type text}, {\"PlannedHours\", Int64.Type}, {\"ActualHours\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactTraining",
+        "columns": [
+          {
+            "name": "TrainingID",
+            "dataType": "string",
+            "sourceColumn": "TrainingID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetID",
+            "dataType": "string",
+            "sourceColumn": "AssetID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DestinationID",
+            "dataType": "string",
+            "sourceColumn": "DestinationID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Role",
+            "dataType": "string",
+            "sourceColumn": "Role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Assigned",
+            "dataType": "int64",
+            "sourceColumn": "Assigned",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Completed",
+            "dataType": "int64",
+            "sourceColumn": "Completed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Deadline",
+            "dataType": "dateTime",
+            "sourceColumn": "Deadline",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactTraining",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Book = Excel.Workbook(File.Contents(\"C:\\Users\\toshiba\\Downloads\\Qiddiya_Editable_Three_Pages\\LaunchData.xlsx\"), null, true),",
+                "    Rows = Book{[Item=\"tblFactTraining\", Kind=\"Table\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"TrainingID\", type text}, {\"AssetID\", type text}, {\"DestinationID\", type text}, {\"Role\", type text}, {\"Assigned\", Int64.Type}, {\"Completed\", Int64.Type}, {\"Deadline\", type date}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "bd6fb185-f6eb-4f4c-bd88-15b591c0ca66",
+        "fromTable": "DimAsset",
+        "fromColumn": "DestinationID",
+        "toTable": "DimDestination",
+        "toColumn": "DestinationID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "95ca912f-586c-4474-a4a8-407bb8e0cca7",
+        "fromTable": "FactTask",
+        "fromColumn": "DestinationID",
+        "toTable": "DimDestination",
+        "toColumn": "DestinationID",
+        "isActive": false,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "a21a6399-231f-4a15-add4-7f3ed6dbc59b",
+        "fromTable": "FactRisk",
+        "fromColumn": "DestinationID",
+        "toTable": "DimDestination",
+        "toColumn": "DestinationID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "8d7fb95a-3aed-4daf-a201-c70891ff25a1",
+        "fromTable": "FactTraining",
+        "fromColumn": "DestinationID",
+        "toTable": "DimDestination",
+        "toColumn": "DestinationID",
+        "isActive": false,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "8a168861-e986-4860-a2b5-bbae6c3ab7b0",
+        "fromTable": "FactResource",
+        "fromColumn": "DestinationID",
+        "toTable": "DimDestination",
+        "toColumn": "DestinationID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "0681472b-1f48-40a4-986a-7f6da7e582ae",
+        "fromTable": "FactReadinessWeekly",
+        "fromColumn": "DestinationID",
+        "toTable": "DimDestination",
+        "toColumn": "DestinationID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "9e5f8108-48b2-4abd-95eb-b638b4a2ed9f",
+        "fromTable": "DimAsset",
+        "fromColumn": "WorkstreamID",
+        "toTable": "DimWorkstream",
+        "toColumn": "WorkstreamID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "e32ab22e-2045-430c-9d2d-f9647640dba0",
+        "fromTable": "FactTask",
+        "fromColumn": "WorkstreamID",
+        "toTable": "DimWorkstream",
+        "toColumn": "WorkstreamID",
+        "isActive": false,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "a417c23d-ba6c-46bd-897d-0aa6fadc6689",
+        "fromTable": "FactRisk",
+        "fromColumn": "WorkstreamID",
+        "toTable": "DimWorkstream",
+        "toColumn": "WorkstreamID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "9819e109-0a59-4d66-9792-b9e6fac737f7",
+        "fromTable": "FactResource",
+        "fromColumn": "WorkstreamID",
+        "toTable": "DimWorkstream",
+        "toColumn": "WorkstreamID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "f7c18277-8c56-46eb-89e8-db92c770e20b",
+        "fromTable": "FactReadinessWeekly",
+        "fromColumn": "WorkstreamID",
+        "toTable": "DimWorkstream",
+        "toColumn": "WorkstreamID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "3355decd-2be5-4452-948f-597a816c12d3",
+        "fromTable": "FactTask",
+        "fromColumn": "PhaseID",
+        "toTable": "DimPhase",
+        "toColumn": "PhaseID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "a73e0599-5adb-4199-8ab8-0990b1054b6e",
+        "fromTable": "FactTask",
+        "fromColumn": "VendorID",
+        "toTable": "DimVendor",
+        "toColumn": "VendorID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b785f20d-6cf0-404a-bc6f-813c9fe84d78",
+        "fromTable": "FactTask",
+        "fromColumn": "AssetID",
+        "toTable": "DimAsset",
+        "toColumn": "AssetID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b50bcaa0-b619-4223-9736-d963ab8cce0b",
+        "fromTable": "FactInspection",
+        "fromColumn": "AssetID",
+        "toTable": "DimAsset",
+        "toColumn": "AssetID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "4dfc45b7-8c94-481f-a66e-20848c70c584",
+        "fromTable": "FactTraining",
+        "fromColumn": "AssetID",
+        "toTable": "DimAsset",
+        "toColumn": "AssetID",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "34115f85-24d1-4b7a-8ca4-2b809fd58bc2",
+        "fromTable": "FactRisk",
+        "fromColumn": "TaskID",
+        "toTable": "FactTask",
+        "toColumn": "TaskID",
+        "isActive": false,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "8b0a9a5f-cf4e-418e-ac6e-5c2e9da84ffc",
+        "fromTable": "FactInspection",
+        "fromColumn": "TaskID",
+        "toTable": "FactTask",
+        "toColumn": "TaskID",
+        "isActive": false,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "ef73ca73-ece1-4e69-a74e-9fc4a0d1dd05",
+        "fromTable": "FactReadinessWeekly",
+        "fromColumn": "SnapshotDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "d57775b6-9b48-4161-a3fc-427843c3b759",
+        "fromTable": "FactTask",
+        "fromColumn": "DueDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "35956ff7-003e-4108-95ad-8c793ac34a2c",
+        "fromTable": "FactRisk",
+        "fromColumn": "IdentifiedDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "def31406-9e47-4b1d-90e3-c8ae2e2b7ab3",
+        "fromTable": "FactInspection",
+        "fromColumn": "InspectionDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "bf7d6812-f1a0-4b88-b327-0c01b56b1b7c",
+        "fromTable": "FactTraining",
+        "fromColumn": "Deadline",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "isActive": true,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "5fefe6df-3da6-48ae-9faf-2dd801d3734e",
+        "fromTable": "DimAsset",
+        "fromColumn": "TargetDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "isActive": false,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "8189d877-b8a5-4685-8d6e-54c21728ab4c",
+        "fromTable": "FactDependency",
+        "fromColumn": "PredecessorTaskID",
+        "toTable": "FactTask",
+        "toColumn": "TaskID",
+        "isActive": false,
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "4e5e9124-2833-4b1c-994e-beff8e33fdd3",
+        "fromTable": "FactDependency",
+        "fromColumn": "SuccessorTaskID",
+        "toTable": "FactTask",
+        "toColumn": "TaskID",
+        "isActive": false,
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

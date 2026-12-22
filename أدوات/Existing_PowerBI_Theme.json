@@ -1,0 +1,15 @@
+{
+  "name": "Qiddiya LaunchGuard AI",
+  "dataColors": [
+    "#AE44FF",
+    "#00D5E8",
+    "#F5B51B",
+    "#17D4A3",
+    "#FF536B",
+    "#3E83FF",
+    "#D17EFF"
+  ],
+  "background": "#100B27",
+  "foreground": "#F4F0FF",
+  "tableAccent": "#AE44FF"
+}

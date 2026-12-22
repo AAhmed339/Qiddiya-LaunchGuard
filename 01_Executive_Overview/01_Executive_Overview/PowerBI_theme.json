@@ -1,0 +1,13 @@
+{
+  "name": "Executive Overview",
+  "dataColors": [
+    "#00d5e8",
+    "#ae65e2",
+    "#f5b51b",
+    "#e16578",
+    "#4991cf"
+  ],
+  "background": "#211737",
+  "foreground": "#f7f0ff",
+  "tableAccent": "#00d5e8"
+}

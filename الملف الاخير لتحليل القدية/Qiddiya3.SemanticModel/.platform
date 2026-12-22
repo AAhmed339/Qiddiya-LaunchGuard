@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Qiddiya3"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fdc2da44-3917-46b8-9454-8190b4a91d48"
+  }
+}

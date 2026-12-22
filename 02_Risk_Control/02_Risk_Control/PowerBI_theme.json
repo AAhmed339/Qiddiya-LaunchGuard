@@ -1,0 +1,13 @@
+{
+  "name": "Risk Control",
+  "dataColors": [
+    "#ffb22c",
+    "#ae65e2",
+    "#f5b51b",
+    "#e16578",
+    "#4991cf"
+  ],
+  "background": "#26272b",
+  "foreground": "#faf6ed",
+  "tableAccent": "#ffb22c"
+}

@@ -1,0 +1,110 @@
+table FactRisk
+	lineageTag: 61e2fa19-0e17-440b-9029-dd27e5a4e4ba
+
+	column RiskID
+		dataType: string
+		lineageTag: b853e488-72ef-4523-b8ae-5f48e9a5fb37
+		summarizeBy: none
+		sourceColumn: RiskID
+
+	column TaskID
+		dataType: string
+		lineageTag: 15d68a33-d9ee-491e-ada5-9f3cec2d56d8
+		summarizeBy: none
+		sourceColumn: TaskID
+
+	column DestinationID
+		dataType: string
+		lineageTag: 2dc6c2e1-9721-4873-9b31-cc6914d7c1c3
+		summarizeBy: none
+		sourceColumn: DestinationID
+
+	column WorkstreamID
+		dataType: string
+		lineageTag: 5b681f3f-1b8e-4715-8d1a-19ae4a3c0abe
+		summarizeBy: none
+		sourceColumn: WorkstreamID
+
+	column RiskDescription
+		dataType: string
+		lineageTag: d3213980-f408-4c01-8040-c6a4cb726d3e
+		summarizeBy: none
+		sourceColumn: RiskDescription
+
+	column Probability
+		dataType: int64
+		lineageTag: e1112c0b-43a5-4fa9-8b7a-e7ffb71f6091
+		summarizeBy: none
+		sourceColumn: Probability
+
+	column Impact
+		dataType: int64
+		lineageTag: bdba3dff-aa7a-42b2-94ba-f4cda39cbd2e
+		summarizeBy: none
+		sourceColumn: Impact
+
+	column RiskScore
+		dataType: int64
+		lineageTag: 8583fee9-e1af-422a-87c0-9efb1b1ae403
+		summarizeBy: none
+		sourceColumn: RiskScore
+
+	column RiskStatus
+		dataType: string
+		lineageTag: d69d1b92-1a3b-4de7-9ccf-e2c5802b7694
+		summarizeBy: none
+		sourceColumn: RiskStatus
+
+	column IdentifiedDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 06ebbdc5-8306-4a91-b2d6-a24f7c14101d
+		summarizeBy: none
+		sourceColumn: IdentifiedDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Owner
+		dataType: string
+		lineageTag: df7443b5-57ad-490b-8d6a-49a52d49edeb
+		summarizeBy: none
+		sourceColumn: Owner
+
+	column PotentialDelayDays
+		dataType: int64
+		lineageTag: 0697cf90-c54a-42c8-9047-e5f6839cc9e6
+		summarizeBy: none
+		sourceColumn: PotentialDelayDays
+
+	column 'Risk level' = SWITCH(TRUE(), FactRisk[RiskScore]>=15,"High",FactRisk[RiskScore]>=5,"Medium","Low")
+		dataType: string
+		lineageTag: f8f6beba-0f93-475f-adde-92586d5b8ef5
+		summarizeBy: none
+
+	column 'Risk Category' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    FactRisk[RiskScore] >= 20, "Critical",
+			    FactRisk[RiskScore] >= 15, "High",
+			    FactRisk[RiskScore] >= 10, "Medium",
+			    FactRisk[RiskScore] >= 5, "Low",
+			    "Very Low"
+			)
+			
+			```
+		lineageTag: 089c9464-74c7-4d4b-b856-2605d44851cb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactRisk = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblFactRisk", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"RiskID", type text}, {"TaskID", type text}, {"DestinationID", type text}, {"WorkstreamID", type text}, {"RiskDescription", type text}, {"Probability", Int64.Type}, {"Impact", Int64.Type}, {"RiskScore", Int64.Type}, {"RiskStatus", type text}, {"IdentifiedDate", type date}, {"Owner", type text}, {"PotentialDelayDays", Int64.Type}})
+				in
+				    Typed
+

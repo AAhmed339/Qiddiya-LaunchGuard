@@ -1,0 +1,25 @@
+table DimPhase
+	lineageTag: 646d5249-8951-493d-98e1-85cb5361e21a
+
+	column PhaseID
+		dataType: string
+		lineageTag: 9f3580c4-99cf-4717-9221-5c6fec87490f
+		summarizeBy: none
+		sourceColumn: PhaseID
+
+	column PhaseName
+		dataType: string
+		lineageTag: db0e75c6-7bf9-4fe8-8b0d-8b32f4995ddc
+		summarizeBy: none
+		sourceColumn: PhaseName
+
+	partition DimPhase = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblDimPhase", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"PhaseID", type text}, {"PhaseName", type text}})
+				in
+				    Typed
+

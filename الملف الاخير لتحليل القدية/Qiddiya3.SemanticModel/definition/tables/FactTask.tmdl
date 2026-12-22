@@ -1,0 +1,94 @@
+table FactTask
+	lineageTag: fb378b62-58f2-44dc-af39-0891438856b5
+
+	column TaskID
+		dataType: string
+		lineageTag: 639c567b-757d-4864-9472-71c1e827156b
+		summarizeBy: none
+		sourceColumn: TaskID
+
+	column AssetID
+		dataType: string
+		lineageTag: f3057f64-8d36-4a3e-a7df-071e9d0aafe1
+		summarizeBy: none
+		sourceColumn: AssetID
+
+	column DestinationID
+		dataType: string
+		lineageTag: d1764888-4762-4c15-9016-538749bf755e
+		summarizeBy: none
+		sourceColumn: DestinationID
+
+	column WorkstreamID
+		dataType: string
+		lineageTag: a3f74b51-88fc-4316-a60f-9caf602aaf46
+		summarizeBy: none
+		sourceColumn: WorkstreamID
+
+	column PhaseID
+		dataType: string
+		lineageTag: 794c3481-322a-4d7c-8df9-27c267091121
+		summarizeBy: none
+		sourceColumn: PhaseID
+
+	column TaskName
+		dataType: string
+		lineageTag: b06722e3-7a19-4b51-8d0d-8def9fa22723
+		summarizeBy: none
+		sourceColumn: TaskName
+
+	column DueDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 2d6fc317-9b5c-4ee7-b6c3-bead4d6b54f6
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProgressPct
+		dataType: int64
+		lineageTag: 0f397726-942d-45ed-889c-562ad25cc304
+		summarizeBy: none
+		sourceColumn: ProgressPct
+
+	column Status
+		dataType: string
+		lineageTag: 5b974896-8069-457b-8d39-c95d7715f80f
+		summarizeBy: none
+		sourceColumn: Status
+
+	column Priority
+		dataType: string
+		lineageTag: fdc46f18-2f32-402c-a26d-31136a26f1d9
+		summarizeBy: none
+		sourceColumn: Priority
+
+	column VendorID
+		dataType: string
+		lineageTag: e9b18062-e194-4b00-b631-2601ec85a907
+		summarizeBy: none
+		sourceColumn: VendorID
+
+	column PlannedHours
+		dataType: int64
+		lineageTag: a3cbf558-9711-482f-8912-cc2a489025b8
+		summarizeBy: none
+		sourceColumn: PlannedHours
+
+	column ActualHours
+		dataType: int64
+		lineageTag: b2e6ddf3-fe66-4b95-82d6-891e0f3f7f21
+		summarizeBy: none
+		sourceColumn: ActualHours
+
+	partition FactTask = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblFactTask", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"TaskID", type text}, {"AssetID", type text}, {"DestinationID", type text}, {"WorkstreamID", type text}, {"PhaseID", type text}, {"TaskName", type text}, {"DueDate", type date}, {"ProgressPct", Int64.Type}, {"Status", type text}, {"Priority", type text}, {"VendorID", type text}, {"PlannedHours", Int64.Type}, {"ActualHours", Int64.Type}})
+				in
+				    Typed
+

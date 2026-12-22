@@ -1,0 +1,378 @@
+table FactReadinessWeekly
+	lineageTag: 8044ae50-43a6-4604-b3af-e3a9c8f94d2b
+
+	measure Tasks = COUNTROWS(FactTask)
+		lineageTag: 67e0f758-10b4-4def-8b0a-492ac0eeeb0b
+
+	measure Assets = DISTINCTCOUNT(DimAsset[AssetID])
+		lineageTag: dee67fbf-dd0b-4737-8f5a-89b489534ff9
+
+	measure Destinations = DISTINCTCOUNT(DimDestination[DestinationID])
+		lineageTag: 843f2a15-cfc2-41bf-a0d0-b1c2a3e57c5d
+
+	measure 'Latest Snapshot Date' = MAX(FactReadinessWeekly[SnapshotDate])
+		lineageTag: 1d440573-ec04-4c47-b077-97ef7f446252
+
+	measure 'Weighted Readiness %' =
+			VAR WeightedPoints = SUMX(FactReadinessWeekly, FactReadinessWeekly[ReadinessPct] * RELATED(DimWorkstream[WeightPercent]))
+			VAR WeightTotal = SUMX(FactReadinessWeekly, RELATED(DimWorkstream[WeightPercent]))
+			RETURN DIVIDE(WeightedPoints, WeightTotal * 100)
+		formatString: 0.0%
+		lineageTag: afd958b8-784a-4bd7-bda7-9bf8775b855f
+
+	measure 'Latest Readiness %' =
+			VAR LatestWeekDate = MAX(FactReadinessWeekly[SnapshotDate])
+			RETURN CALCULATE([Weighted Readiness %], KEEPFILTERS(FactReadinessWeekly[SnapshotDate] = LatestWeekDate))
+		formatString: 0.00%
+		lineageTag: 7e7ef432-aa06-4b5c-b9c9-934fe3b184c0
+
+	measure 'Critical Readiness %' =
+			VAR LatestWeekDate = MAX(FactReadinessWeekly[SnapshotDate])
+			RETURN CALCULATE([Weighted Readiness %], KEEPFILTERS(FactReadinessWeekly[SnapshotDate] = LatestWeekDate), KEEPFILTERS(DimWorkstream[WorkstreamName] = "Safety & Compliance"))
+		formatString: 0.0%
+		lineageTag: d4428303-a0b9-4a2a-b2e6-7f0cea7e2131
+
+	measure 'Open Risks' = CALCULATE(COUNTROWS(FactRisk), FactRisk[RiskStatus] <> "Closed")
+		lineageTag: 654ae4eb-ba76-40c3-a280-7a8de784d230
+
+	measure 'High Risks' = CALCULATE(COUNTROWS(FactRisk), FactRisk[RiskScore] >= 15, FactRisk[RiskStatus] <> "Closed")
+		lineageTag: 8aaae347-4164-4947-b37c-5227cfe0eb7f
+
+	measure 'Open Blockers' = CALCULATE(COUNTROWS(FactTask), FactTask[Status] = "Blocked")
+		lineageTag: 3155cfce-7192-4492-8bb7-d449d375ee0f
+
+	measure 'Failed Inspections' = CALCULATE(COUNTROWS(FactInspection), FactInspection[Result] = "Failed")
+		lineageTag: 541633a0-67e4-4312-a5b4-b4397bb9211c
+
+	measure 'Training Completion %' = DIVIDE(SUM(FactTraining[Completed]), SUM(FactTraining[Assigned]), 0)
+		formatString: 0.0%
+		lineageTag: a54e11ec-7da9-4cd0-8811-f1d3f705e2df
+
+	measure 'Net Resource Gap FTE' = SUM(FactResource[PlannedFTE]) - SUM(FactResource[AvailableFTE])
+		lineageTag: 7c2f0e50-38fe-471d-91c4-686491f21a3d
+
+	measure 'Risk-Weighted Delay Days (Sample Proxy)' =
+			VAR OpenRiskRows = FILTER(FactRisk, FactRisk[RiskStatus] <> "Closed")
+			RETURN DIVIDE(SUMX(OpenRiskRows, FactRisk[PotentialDelayDays] * FactRisk[RiskScore]), SUMX(OpenRiskRows, FactRisk[RiskScore]), 0)
+		lineageTag: 9afa3054-d2c6-4796-8ae6-039a05eeb888
+
+	measure 'Sample Launch Signal' = IF([Failed Inspections] > 0 || [Critical Readiness %] < 0.85, "HOLD / REVIEW", IF([High Risks] > 0, "CONDITIONAL GO", "GO CANDIDATE"))
+		lineageTag: 180e18a8-901d-4a98-82a9-fcf7b69c0454
+
+	measure Remaining = IF(NOT ISBLANK([Latest Readiness %]),1-[Latest Readiness %])
+		formatString: 0.0%
+		lineageTag: 98a4f7f7-0bbc-4a6b-9111-9ea6120edc02
+
+	measure 'Critical Remaining' = IF(NOT ISBLANK([Critical Readiness %]),1-[Critical Readiness %])
+		formatString: 0.0%
+		lineageTag: ce768b51-5941-4360-ac7c-c838c3f2ae71
+
+	measure 'Six Flags' = CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = "D001"))
+		formatString: 0.0%
+		lineageTag: bd0c5e17-211c-4166-a677-1289b9e40098
+
+	measure Aquarabia = CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = "D002"))
+		formatString: 0.0%
+		lineageTag: 04dd8ada-bec5-4421-b8a9-f32a11b59928
+
+	measure 'Speed Park' = CALCULATE([Latest Readiness %], KEEPFILTERS(DimDestination[DestinationID] = "D003"))
+		formatString: 0.0%
+		lineageTag: 779c9966-5e2e-4ffe-8263-27c56409dcbc
+
+	measure 'Other destinations' = CALCULATE([Latest Readiness %], KEEPFILTERS(NOT(DimDestination[DestinationID] IN {"D001","D002","D003"})))
+		formatString: 0.0%
+		lineageTag: d0514851-2c75-4e71-834f-5e4e72990f99
+
+	measure 'Risk count' = COUNTROWS(FactRisk)
+		formatString: 0
+		lineageTag: bb6907db-c1b3-4ebc-8f0c-e24a25c2ca1a
+
+	measure 'Max probability' = MAX(FactRisk[Probability])
+		lineageTag: a9ed7ed5-7b9f-494f-982a-eaad457c03a4
+
+	measure 'Max impact' = MAX(FactRisk[Impact])
+		lineageTag: dd8bfce2-713f-43b8-a63e-66b3e805ef88
+
+	measure Insights = "Training completed: " & FORMAT([Training Completion %],"0%") & UNICHAR(10) & "Blocked tasks: " & FORMAT([Open Blockers],"0") & UNICHAR(10) & "Open risks: " & FORMAT([Open Risks],"0")
+		lineageTag: 47bc3035-44c4-44b2-b94f-46ee3ff04d6a
+
+	measure Assigned = SUM(FactTraining[Assigned])
+		formatString: #,0
+		lineageTag: 2e5bccb4-b132-45cf-8486-0a33ed48abcd
+
+	measure Completed = SUM(FactTraining[Completed])
+		formatString: #,0
+		lineageTag: e6671d93-e585-44d1-b8e2-32491b3ce726
+
+	measure 'Planned FTE' = SUM(FactResource[PlannedFTE])
+		formatString: #,0
+		lineageTag: 96a41a34-9327-4a90-a537-ccfacb5490d3
+
+	measure 'Available FTE' = SUM(FactResource[AvailableFTE])
+		formatString: #,0
+		lineageTag: c52c19f1-22f0-4304-8a87-d0d8b8a63a83
+
+	measure 'Open risk cells' = CALCULATE(COUNTROWS(FactRisk),FactRisk[RiskStatus] <> "Closed")
+		formatString: #,0
+		lineageTag: 2dd573d6-bc02-4795-b1a0-432dd496d1f9
+
+	measure 'Dependency links' = COUNTROWS(FactDependency)
+		formatString: #,0
+		lineageTag: 850c541e-e7a7-4379-a974-69d329a6b214
+
+	measure 'Cell 1 1' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=1)),0)
+		formatString: #,0
+		lineageTag: fc803279-f282-4b9c-b506-2235646d40ca
+
+	measure 'Cell 1 2' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=2)),0)
+		formatString: #,0
+		lineageTag: 9dd51fd1-2016-4ec2-a5e0-e4b98dac47d3
+
+	measure 'Cell 1 3' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=3)),0)
+		formatString: #,0
+		lineageTag: 7d3a38dd-72ce-4ad6-bb53-37740f44fd26
+
+	measure 'Cell 1 4' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=4)),0)
+		formatString: #,0
+		lineageTag: 437fb644-ab78-4025-b9d2-2fbf6c8de202
+
+	measure 'Cell 1 5' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=1),KEEPFILTERS(FactRisk[Probability]=5)),0)
+		formatString: #,0
+		lineageTag: a1fa27c9-a6c7-4f7a-9641-042d4a53e114
+
+	measure 'Cell 2 1' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=1)),0)
+		formatString: #,0
+		lineageTag: 477ea1d0-a4ff-4663-9d60-a1a26d202af0
+
+	measure 'Cell 2 2' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=2)),0)
+		formatString: #,0
+		lineageTag: aec69f3c-ebcf-4af9-a5c9-33a8301111ad
+
+	measure 'Cell 2 3' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=3)),0)
+		formatString: #,0
+		lineageTag: d12f07d9-e7c7-48ea-9f7c-4d81313d1dfd
+
+	measure 'Cell 2 4' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=4)),0)
+		formatString: #,0
+		lineageTag: 49a3ed69-a1fe-410d-b244-6dc9b301b520
+
+	measure 'Cell 2 5' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=2),KEEPFILTERS(FactRisk[Probability]=5)),0)
+		formatString: #,0
+		lineageTag: 64dab7e9-b855-45c3-abbb-9ed1185fd399
+
+	measure 'Cell 3 1' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=1)),0)
+		formatString: #,0
+		lineageTag: 372869e7-ac6a-4096-a7c6-47802701e80d
+
+	measure 'Cell 3 2' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=2)),0)
+		formatString: #,0
+		lineageTag: 7a4e86da-79cf-4752-96f0-7e32fe828320
+
+	measure 'Cell 3 3' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=3)),0)
+		formatString: #,0
+		lineageTag: d80790f1-bae1-4d7f-9c21-051466b4d3c8
+
+	measure 'Cell 3 4' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=4)),0)
+		formatString: #,0
+		lineageTag: c50e3f94-2db7-46df-b872-37c1f07048c0
+
+	measure 'Cell 3 5' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=3),KEEPFILTERS(FactRisk[Probability]=5)),0)
+		formatString: #,0
+		lineageTag: ea9bcacd-cc05-4873-9acb-8a4028617df8
+
+	measure 'Cell 4 1' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=1)),0)
+		formatString: #,0
+		lineageTag: b17ed73b-7bf2-41b8-9e10-a35453d5176a
+
+	measure 'Cell 4 2' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=2)),0)
+		formatString: #,0
+		lineageTag: c3fa7922-6ea2-4253-926c-5d297fff3570
+
+	measure 'Cell 4 3' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=3)),0)
+		formatString: #,0
+		lineageTag: dde2d101-1eea-4d50-9926-9b1579d3c1ef
+
+	measure 'Cell 4 4' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=4)),0)
+		formatString: #,0
+		lineageTag: 68dfdf88-cbc4-41aa-9167-9f9d52148dc4
+
+	measure 'Cell 4 5' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=4),KEEPFILTERS(FactRisk[Probability]=5)),0)
+		formatString: #,0
+		lineageTag: 4c08c653-a43a-4cf8-8bc6-8f03f4b88a90
+
+	measure 'Cell 5 1' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=1)),0)
+		formatString: #,0
+		lineageTag: cb594459-f931-4f72-ac92-454e528b7ec0
+
+	measure 'Cell 5 2' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=2)),0)
+		formatString: #,0
+		lineageTag: e3f64197-9f98-49b2-a1ee-cda7ae8e1417
+
+	measure 'Cell 5 3' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=3)),0)
+		formatString: #,0
+		lineageTag: d5cd3200-01c6-47bc-9640-f241e4cec7ca
+
+	measure 'Cell 5 4' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=4)),0)
+		formatString: #,0
+		lineageTag: 10336fb5-13fd-466a-ab4a-5123d95cdfce
+
+	measure 'Cell 5 5' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[Impact]=5),KEEPFILTERS(FactRisk[Probability]=5)),0)
+		formatString: #,0
+		lineageTag: 9eda9663-6f30-49d4-9e22-a45df8f4857c
+
+	measure 'All selected risks' = COALESCE(COUNTROWS(FactRisk),0)
+		formatString: #,0
+		lineageTag: 3b4c4479-8f15-4373-8928-6b15a7d994a2
+
+	measure 'High selected risks' = COALESCE(CALCULATE(COUNTROWS(FactRisk),KEEPFILTERS(FactRisk[RiskScore]>=15)),0)
+		formatString: #,0
+		lineageTag: 9c48b6fe-4901-45fc-affd-744438f67272
+
+	measure 'Mean delay days' = AVERAGE(FactRisk[PotentialDelayDays])
+		formatString: 0.0
+		lineageTag: c126f4cb-80ef-4479-abf4-e961b7c52203
+
+	measure 'Outstanding training' = [Assigned]-[Completed]
+		formatString: #,0
+		lineageTag: 1a61afbb-dc95-4bf8-bd32-ee6b81eab688
+
+	measure 'Staff coverage' = DIVIDE([Available FTE],[Planned FTE])
+		formatString: 0.0%
+		lineageTag: 50e9fd43-285a-45c6-a0e3-adb9db38d834
+
+	measure 'Other open risks' = MAX(0,COALESCE([Open Risks],0)-COALESCE([High Risks],0))
+		formatString: #,0
+		lineageTag: c3d494b2-167b-44aa-8012-b9144ecc67d5
+
+	measure 'Other tasks' = MAX(0,COALESCE([Tasks],0)-COALESCE([Open Blockers],0))
+		formatString: #,0
+		lineageTag: 0117b918-8f96-4032-bd8a-f6f9a7c6e8b6
+
+	measure 'Training remaining %' = IF(NOT ISBLANK([Training Completion %]),1-[Training Completion %])
+		formatString: 0.0%
+		lineageTag: 8a2aea07-4072-436c-9d82-daab10ea6c22
+
+	measure 'Monthly Closing Readiness %' =
+			
+			VAR LastSnapshot = MAX('FactReadinessWeekly'[SnapshotDate])
+			RETURN
+			    IF(
+			        NOT ISBLANK(LastSnapshot),
+			        CALCULATE(
+			            [Weighted Readiness %],
+			            'FactReadinessWeekly'[SnapshotDate] = LastSnapshot
+			        )
+			    )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 70844f12-1520-4958-94bb-810163e3f206
+
+	measure 'Last Readiness Label' =
+			
+			VAR CurrentMonth =
+			    SELECTEDVALUE('FactReadinessWeekly'[Readiness Month])
+			VAR LastVisibleMonth =
+			    CALCULATE(
+			        MAX('FactReadinessWeekly'[Readiness Month]),
+			        ALLSELECTED(
+			            'FactReadinessWeekly'[Readiness Month Label],
+			            'FactReadinessWeekly'[Readiness Month]
+			        )
+			    )
+			RETURN
+			    IF(CurrentMonth = LastVisibleMonth, [Monthly Closing Readiness %])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b516b77c-1af4-4b9c-9106-6f19e10e05cb
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 437e52fa-a290-4989-8f3a-5998b8f94a25
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DestinationID
+		dataType: string
+		lineageTag: d8f0eff5-01ee-41df-8183-cb91701b7c53
+		summarizeBy: none
+		sourceColumn: DestinationID
+
+	column WorkstreamID
+		dataType: string
+		lineageTag: b073d946-2b8e-4c5f-a813-d7ac1a772a86
+		summarizeBy: none
+		sourceColumn: WorkstreamID
+
+	column ReadinessPct
+		dataType: int64
+		lineageTag: 8a428d5b-1412-4b3e-82bd-5ecdc17ae624
+		summarizeBy: sum
+		sourceColumn: ReadinessPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenIssues
+		dataType: int64
+		lineageTag: 98b58358-0765-4c0f-86d1-49a8fb75647a
+		summarizeBy: sum
+		sourceColumn: OpenIssues
+
+		annotation SummarizationSetBy = Automatic
+
+	column CriticalIssues
+		dataType: int64
+		lineageTag: d6084313-c7a2-4115-87aa-0eb5e996e4b6
+		summarizeBy: sum
+		sourceColumn: CriticalIssues
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week ending (ISO)'
+		dataType: string
+		lineageTag: 6bdb70d5-8b81-46d1-b3e1-88e8f9810970
+		summarizeBy: none
+		sourceColumn: Week ending (ISO)
+
+	column 'Readiness Month' =
+			
+			VAR Snapshot = 'FactReadinessWeekly'[SnapshotDate]
+			RETURN
+			    IF(
+			        NOT ISBLANK(Snapshot),
+			        DATE(YEAR(Snapshot), MONTH(Snapshot), 1)
+			    )
+		formatString: yyyy-mm
+		lineageTag: 979ba2dd-d0e2-4652-b47f-e96d561d2a3a
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: b1be25ac-431f-4806-bc32-2d59e24cebbb
+			defaultHierarchy: LocalDateTable_74cddaa1-58e7-443d-a1de-d9ba33cd6783.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Readiness Month Label' =
+			
+			FORMAT('FactReadinessWeekly'[Readiness Month], "MMM yyyy", "en-US")
+		lineageTag: 1482b627-9722-43a0-99c0-892253d4e3c7
+		summarizeBy: none
+		sortByColumn: 'Readiness Month'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactReadinessWeekly = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblFactReadinessWeekly", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"SnapshotDate", type date}, {"DestinationID", type text}, {"WorkstreamID", type text}, {"ReadinessPct", Int64.Type}, {"OpenIssues", Int64.Type}, {"CriticalIssues", Int64.Type}})
+				in
+				    Table.AddColumn(Typed, "Week ending (ISO)", each Date.ToText([SnapshotDate], [Format="yyyy-MM-dd", Culture="en-US"]), type text)
+

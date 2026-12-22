@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU06",
+      "reportVersionAtImport": "5.55",
+      "type": "SharedResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Brand",
+          "path": "Brand.png",
+          "type": "Image"
+        },
+        {
+          "name": "ExecutiveScenery",
+          "path": "ExecutiveScenery.png",
+          "type": "Image"
+        },
+        {
+          "name": "ExecutiveHero",
+          "path": "ExecutiveHero.png",
+          "type": "Image"
+        },
+        {
+          "name": "RiskScenery",
+          "path": "RiskScenery.png",
+          "type": "Image"
+        },
+        {
+          "name": "WorkforceScenery",
+          "path": "WorkforceScenery.png",
+          "type": "Image"
+        },
+        {
+          "name": "WorkforceTeam",
+          "path": "WorkforceTeam.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "layoutOptimization": "None"
+}

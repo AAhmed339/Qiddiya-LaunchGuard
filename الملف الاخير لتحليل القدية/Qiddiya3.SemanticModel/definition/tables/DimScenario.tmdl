@@ -1,0 +1,49 @@
+table DimScenario
+	lineageTag: 6b0f68c1-6ee5-4d03-9774-d9f55e40be16
+
+	column ScenarioID
+		dataType: string
+		lineageTag: a6a406de-95df-4505-a477-9bb232e1f7ce
+		summarizeBy: none
+		sourceColumn: ScenarioID
+
+	column ScenarioName
+		dataType: string
+		lineageTag: b411faea-9980-42a0-8394-0ec41a509d9f
+		summarizeBy: none
+		sourceColumn: ScenarioName
+
+	column TrainingBoostPct
+		dataType: int64
+		lineageTag: 04371a01-e137-46cc-9b3f-069ad76158de
+		summarizeBy: none
+		sourceColumn: TrainingBoostPct
+
+	column SafetyBoostPct
+		dataType: int64
+		lineageTag: 3863ec65-b854-4c17-be09-0263176993cf
+		summarizeBy: none
+		sourceColumn: SafetyBoostPct
+
+	column ICTBoostPct
+		dataType: int64
+		lineageTag: 922142d1-4681-4ffb-8edf-4aacc4dc2c89
+		summarizeBy: none
+		sourceColumn: ICTBoostPct
+
+	column ExtraShift
+		dataType: int64
+		lineageTag: 485972c3-aff4-4611-a908-128a18187fd5
+		summarizeBy: none
+		sourceColumn: ExtraShift
+
+	partition DimScenario = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblDimScenario", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"ScenarioID", type text}, {"ScenarioName", type text}, {"TrainingBoostPct", Int64.Type}, {"SafetyBoostPct", Int64.Type}, {"ICTBoostPct", Int64.Type}, {"ExtraShift", Int64.Type}})
+				in
+				    Typed
+

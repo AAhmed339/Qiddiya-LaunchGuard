@@ -1,0 +1,96 @@
+table DimAsset
+	lineageTag: aecf85f2-5dd0-4029-bea1-83c40cd38273
+
+	measure 'Remaining Readiness %' =
+			
+			VAR Ready = [Latest Readiness %]
+			RETURN
+			    IF(ISBLANK(Ready), BLANK(), 1 - Ready)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: f16da884-b2ef-41e8-9652-7c5477eda8e0
+
+	measure 'Readiness Cyan' =
+			
+			IF(ISBLANK([Readiness Yellow]), [Latest Readiness %])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 0f309071-2a15-444c-adee-6abb7f0fbec7
+
+	measure 'Readiness Yellow' =
+			
+			VAR Domain = SELECTEDVALUE('DimWorkstream'[WorkstreamName])
+			RETURN
+			    IF(
+			        Domain IN {"Safety & Compliance", "Permits & Approvals"},
+			        [Latest Readiness %]
+			    )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 8c74fc48-41b9-421a-91a8-c5c2d9625703
+
+	measure 'Completed Training' = ```
+			
+			SUM(FactTraining[Completed])
+			
+			```
+		formatString: 0
+		lineageTag: 5ed86387-5308-4e48-a739-acfadcdc340f
+
+	measure Measure
+		lineageTag: ef1554b7-55df-4d76-89aa-5e1aa4ad7f84
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column AssetID
+		dataType: string
+		lineageTag: 85389261-9b15-4b5d-b9af-6d573a5c82f9
+		summarizeBy: none
+		sourceColumn: AssetID
+
+	column DestinationID
+		dataType: string
+		lineageTag: 3597a2f4-9d08-4be1-92f4-fc00a054956e
+		summarizeBy: none
+		sourceColumn: DestinationID
+
+	column WorkstreamID
+		dataType: string
+		lineageTag: 1f2a400a-c918-4fed-9704-a35cade30b83
+		summarizeBy: none
+		sourceColumn: WorkstreamID
+
+	column AssetName
+		dataType: string
+		lineageTag: 90dcb394-0471-4620-b266-82816932ee3c
+		summarizeBy: none
+		sourceColumn: AssetName
+
+	column AssetType
+		dataType: string
+		lineageTag: ce086b48-e3aa-4009-8635-d8cb33f2ab7d
+		summarizeBy: none
+		sourceColumn: AssetType
+
+	column Criticality
+		dataType: string
+		lineageTag: 216ad175-bfda-4c9e-b3fb-232ab1be6b91
+		summarizeBy: none
+		sourceColumn: Criticality
+
+	column TargetDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 50170d2f-f865-4e49-831d-7ff3bb851a80
+		summarizeBy: none
+		sourceColumn: TargetDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimAsset = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblDimAsset", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"AssetID", type text}, {"DestinationID", type text}, {"WorkstreamID", type text}, {"AssetName", type text}, {"AssetType", type text}, {"Criticality", type text}, {"TargetDate", type date}})
+				in
+				    Typed
+

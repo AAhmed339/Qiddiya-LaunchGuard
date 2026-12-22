@@ -1,0 +1,31 @@
+table DimWorkstream
+	lineageTag: d7fe2c7c-64ce-471f-8aa1-e5e776a915f4
+
+	column WorkstreamID
+		dataType: string
+		lineageTag: 2be13181-5b17-4abd-b929-47d3a9c18c08
+		summarizeBy: none
+		sourceColumn: WorkstreamID
+
+	column WorkstreamName
+		dataType: string
+		lineageTag: 9d71429f-ac97-4c26-97bd-c26f5f0cc676
+		summarizeBy: none
+		sourceColumn: WorkstreamName
+
+	column WeightPercent
+		dataType: int64
+		lineageTag: bfde3de1-e0f6-48f2-a2de-4d3f87ef9e48
+		summarizeBy: none
+		sourceColumn: WeightPercent
+
+	partition DimWorkstream = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblDimWorkstream", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"WorkstreamID", type text}, {"WorkstreamName", type text}, {"WeightPercent", Int64.Type}})
+				in
+				    Typed
+

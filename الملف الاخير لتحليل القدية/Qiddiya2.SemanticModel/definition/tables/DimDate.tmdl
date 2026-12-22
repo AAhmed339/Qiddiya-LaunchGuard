@@ -1,0 +1,63 @@
+table DimDate
+	lineageTag: 98b8becd-0755-4231-8b58-5d5503c91dea
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0795cbab-692a-4d1b-925d-44063b01f5e4
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: c10b017e-0f08-43ef-a8b1-9854917f77e7
+			defaultHierarchy: LocalDateTable_4ab6f4de-7339-44b1-9c4a-019414c5cf7d.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: 94f982d1-a02e-425f-ab9f-d5d11eee4f60
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		lineageTag: dcb302f1-0dc2-4829-a6b7-0a4d39ce7ad8
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 174707a6-3cb6-4f5f-88cc-e49b6a63be20
+		summarizeBy: none
+		sourceColumn: MonthName
+
+	column ISOWeek
+		dataType: int64
+		lineageTag: 9cdcafcd-fd6a-4f39-9990-322032d3e125
+		summarizeBy: sum
+		sourceColumn: ISOWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: c6acf6f7-64ed-4f0f-ac80-598551cee2aa
+		summarizeBy: none
+		sourceColumn: DayName
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblDimDate", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"Date", type date}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"ISOWeek", Int64.Type}, {"DayName", type text}})
+				in
+				    Typed
+

@@ -1,0 +1,58 @@
+table FactTraining
+	lineageTag: 2615f71f-2fe6-4b75-a774-9202ea06f6c0
+
+	column TrainingID
+		dataType: string
+		lineageTag: 3cccf924-508c-4a95-93bd-4546193ff5e2
+		summarizeBy: none
+		sourceColumn: TrainingID
+
+	column AssetID
+		dataType: string
+		lineageTag: 3e194a1f-092a-4215-8e20-3b963bc66136
+		summarizeBy: none
+		sourceColumn: AssetID
+
+	column DestinationID
+		dataType: string
+		lineageTag: bcc0a087-cc28-4d4e-8e7e-09a3541b0ce1
+		summarizeBy: none
+		sourceColumn: DestinationID
+
+	column Role
+		dataType: string
+		lineageTag: 194650d7-7e89-471f-8565-4ccfabaad346
+		summarizeBy: none
+		sourceColumn: Role
+
+	column Assigned
+		dataType: int64
+		lineageTag: f6e5ca5c-1df3-44a9-9d8d-ce36ad61ee5e
+		summarizeBy: none
+		sourceColumn: Assigned
+
+	column Completed
+		dataType: int64
+		lineageTag: b8de6437-8ff6-4d81-93c5-a5d94323ccfd
+		summarizeBy: none
+		sourceColumn: Completed
+
+	column Deadline
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: f8ef45db-b468-4397-b497-dce0ea17eda5
+		summarizeBy: none
+		sourceColumn: Deadline
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactTraining = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblFactTraining", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"TrainingID", type text}, {"AssetID", type text}, {"DestinationID", type text}, {"Role", type text}, {"Assigned", Int64.Type}, {"Completed", Int64.Type}, {"Deadline", type date}})
+				in
+				    Typed
+

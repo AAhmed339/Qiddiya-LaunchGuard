@@ -1,0 +1,43 @@
+table FactDependency
+	lineageTag: fbf55edb-a697-4252-b261-fccf8d34e0c7
+
+	column DependencyID
+		dataType: string
+		lineageTag: 4d041a82-7516-4244-b5bc-e98c93fac2f0
+		summarizeBy: none
+		sourceColumn: DependencyID
+
+	column PredecessorTaskID
+		dataType: string
+		lineageTag: fef64d81-5d2e-48b6-8c4f-d3a376c968d2
+		summarizeBy: none
+		sourceColumn: PredecessorTaskID
+
+	column SuccessorTaskID
+		dataType: string
+		lineageTag: 2304528d-0b0e-4e64-9087-50c7f5d8fd5f
+		summarizeBy: none
+		sourceColumn: SuccessorTaskID
+
+	column DependencyType
+		dataType: string
+		lineageTag: d24882e8-4694-4fac-8f7a-fd699456ab0b
+		summarizeBy: none
+		sourceColumn: DependencyType
+
+	column LagDays
+		dataType: int64
+		lineageTag: 014f58cc-a40d-4bf6-b6d2-e28ecd668ce3
+		summarizeBy: none
+		sourceColumn: LagDays
+
+	partition FactDependency = m
+		mode: import
+		source =
+				let
+				    Book = Excel.Workbook(File.Contents(LaunchDataPath), null, true),
+				    Rows = Book{[Item="tblFactDependency", Kind="Table"]}[Data],
+				    Typed = Table.TransformColumnTypes(Rows, {{"DependencyID", type text}, {"PredecessorTaskID", type text}, {"SuccessorTaskID", type text}, {"DependencyType", type text}, {"LagDays", Int64.Type}})
+				in
+				    Typed
+

@@ -1,0 +1,5 @@
+expression LaunchDataPath = "C:\Qiddiya-LaunchGuard\LaunchData.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e6af7103-c5ee-4b00-92f0-f65176e9ecd1
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ar-SA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["LaunchDataPath","DimAsset","DimDate","DimDestination","DimPhase","DimScenario","DimVendor","DimWorkstream","FactDependency","FactInspection","FactReadinessWeekly","FactResource","FactRisk","FactTask","FactTraining"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimAsset
+ref table DimDate
+ref table DimDestination
+ref table DimPhase
+ref table DimScenario
+ref table DimVendor
+ref table DimWorkstream
+ref table FactDependency
+ref table FactInspection
+ref table FactReadinessWeekly
+ref table FactResource
+ref table FactRisk
+ref table FactTask
+ref table FactTraining
+ref table DateTableTemplate_c4d8e717-ed7a-4cbe-8a9d-4d55f7b3892c
+ref table LocalDateTable_4ab6f4de-7339-44b1-9c4a-019414c5cf7d
+ref table LocalDateTable_74cddaa1-58e7-443d-a1de-d9ba33cd6783
+
+ref cultureInfo en-US
+

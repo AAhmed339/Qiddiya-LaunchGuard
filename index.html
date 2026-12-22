@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qiddiya LaunchGuard | Power BI Launch Readiness Analytics – Ahmed Aljabri</title>
+<meta name="description" content="Independent Power BI portfolio project by Ahmed Aljabri: launch readiness, risk control and workforce analytics built on synthetic data.">
+<meta name="author" content="Ahmed Aljabri">
+<meta property="og:title" content="Qiddiya LaunchGuard – Power BI Launch Readiness Analytics">
+<meta property="og:description" content="Independent Power BI portfolio project by Ahmed Aljabri. Synthetic data; not affiliated with Qiddiya.">
+<meta property="og:image" content="https://aahmed339.github.io/Qiddiya-LaunchGuard/site/img/report-01-launch-overview.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#100B27">
+<link rel="icon" href="Overall_Readiness_Glass.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="site/img/hero-panorama.jpg">
+<link rel="stylesheet" href="site/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Qiddiya LaunchGuard">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Qiddiya <b>LaunchGuard</b></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#dashboards" data-i18n="nav.dash">Dashboards</a>
+      <a href="#web-view" data-i18n="nav.web">Web view</a>
+      <a href="#video" data-i18n="nav.video">Video</a>
+      <a href="#method" data-i18n="nav.method">Method</a>
+      <a href="#downloads" data-i18n="nav.files">Files</a>
+    </nav>
+    <div class="actions">
+      <button class="btn ghost" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+      <a class="btn" href="https://github.com/AAhmed339/Qiddiya-LaunchGuard" target="_blank" rel="noopener" data-i18n="gh">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <p class="eyebrow" data-i18n="hero.eyebrow">Power BI · Data Analysis · Business Intelligence</p>
+    <h1>Qiddiya LaunchGuard</h1>
+    <p class="lead" data-i18n="hero.lead">Launch readiness, risk and workforce analytics for a multi-destination entertainment program, modelled in Power BI.</p>
+    <p class="by"><span data-i18n="hero.by">Project by</span> <strong data-i18n="name">Ahmed Aljabri</strong></p>
+    <div class="cta">
+      <a class="btn" href="#dashboards" data-i18n="hero.cta1">View dashboards</a>
+      <a class="btn ghost" href="#video" data-i18n="hero.cta2">Watch the demo</a>
+      <a class="btn ghost" href="https://github.com/AAhmed339/Qiddiya-LaunchGuard" target="_blank" rel="noopener" data-i18n="hero.cta3">Source on GitHub</a>
+    </div>
+    <p class="notice" data-i18n="hero.notice">Independent portfolio project using synthetic data. Not an official Qiddiya report and not affiliated with Qiddiya.</p>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="kpi-h">
+  <div class="sec-head">
+    <h2 id="kpi-h" data-i18n="kpi.h">Headline results</h2>
+    <p class="muted"><span data-i18n="kpi.asof">Latest synthetic snapshot:</span> <span id="asOf"></span> · <span data-i18n="kpi.src">computed from LaunchData.xlsx with the report's DAX logic</span></p>
+  </div>
+  <div class="kpis" id="kpiAll"></div>
+</section>
+
+<section class="wrap section two" aria-labelledby="problem-h">
+  <div>
+    <h2 id="problem-h" data-i18n="prob.h">The problem</h2>
+    <p data-i18n="prob.p">Opening several destinations at once means tracking readiness across safety, technology, staffing, facilities and permits, while risks, blocked tasks and failed inspections accumulate. Leadership needs one view that shows where the program stands and what is holding the launch back.</p>
+  </div>
+  <div>
+    <h2 data-i18n="goal.h">Objectives</h2>
+    <ul class="ticks">
+      <li data-i18n="goal.1">Measure weighted readiness by destination and workstream over time.</li>
+      <li data-i18n="goal.2">Rank open risks on a 5×5 probability–impact matrix.</li>
+      <li data-i18n="goal.3">Surface blocked tasks, failed inspections and training gaps.</li>
+      <li data-i18n="goal.4">Compare planned and available staff (FTE).</li>
+      <li data-i18n="goal.5">Turn the measures into a simple rule-based launch signal.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section" id="dashboards" aria-labelledby="dash-h">
+  <div class="sec-head">
+    <h2 id="dash-h" data-i18n="dash.h">Dashboards</h2>
+    <p class="muted" data-i18n="dash.p">Click any image to enlarge it. Report screenshots show the Power BI pages with the model's results; design concepts are mock-ups used to plan the layout and contain illustrative numbers.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" class="tab on" data-filter="report" aria-selected="true" data-i18n="tab.report">Power BI report</button>
+    <button role="tab" class="tab" data-filter="concept" aria-selected="false" data-i18n="tab.concept">Design concepts & assets</button>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="section band" id="web-view" aria-labelledby="web-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="web-h" data-i18n="web.h">Interactive web view</h2>
+      <p class="muted" data-i18n="web.p">A lightweight web rebuild of the main measures from the same dataset, so the results can be explored without Power BI. It is not the Power BI report itself; the original report runs in Power BI Desktop.</p>
+    </div>
+    <div class="filter">
+      <label for="destSel" data-i18n="web.filter">Destination</label>
+      <select id="destSel"></select>
+      <span class="signal" id="signal"></span>
+    </div>
+    <div class="kpis small" id="kpiSlice"></div>
+    <div class="grid">
+      <figure class="card">
+        <figcaption data-i18n="c.trend">Weighted readiness trend (weekly)</figcaption>
+        <div id="trend" class="chart" dir="ltr"></div>
+      </figure>
+      <figure class="card">
+        <figcaption data-i18n="c.ws">Latest readiness by workstream</figcaption>
+        <div id="wsBars" class="bars"></div>
+        <p class="hint" data-i18n="c.wsHint">Bars below 75% are highlighted. Weights are used in the overall score.</p>
+      </figure>
+      <figure class="card">
+        <figcaption data-i18n="c.matrix">Open risks: impact × probability</figcaption>
+        <div id="matrix" class="matrix" dir="ltr"></div>
+        <p class="hint" data-i18n="c.matrixHint">Cell value = number of open risks. Score = probability × impact; 15+ counts as high.</p>
+      </figure>
+      <figure class="card">
+        <figcaption data-i18n="c.res">Staff: planned vs available FTE</figcaption>
+        <div id="resBars" class="pairs"></div>
+      </figure>
+      <figure class="card wide">
+        <figcaption data-i18n="c.top">Top open risks by score</figcaption>
+        <div class="table-wrap"><table id="topRisks"></table></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="video" aria-labelledby="video-h">
+  <div class="sec-head">
+    <h2 id="video-h" data-i18n="video.h">Demo video</h2>
+    <p class="muted" data-i18n="video.p">Screen recording of the Power BI report (31 seconds): page navigation and slicers. Filtering to Aquarabia and Technology & ICT changes the cards to 85.00% readiness, 0 high risks, 1 blocked task and 62.0% training, which matches the dataset.</p>
+  </div>
+  <div class="video">
+    <video controls preload="metadata" playsinline poster="site/img/video-poster.jpg" width="1440" height="900">
+      <source src="Qiddiya.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="muted small-print"><a href="Qiddiya.mp4" download data-i18n="video.dl">Download MP4 (1.2 MB)</a></p>
+</section>
+
+<section class="wrap section" id="method" aria-labelledby="method-h">
+  <div class="sec-head"><h2 id="method-h" data-i18n="m.h">Method</h2></div>
+  <ol class="steps">
+    <li><b data-i18n="m.1t">Data</b><span data-i18n="m.1">Synthetic workbook with 14 Excel tables: 7 dimensions and 7 fact tables (tasks, risks, inspections, training, staffing, weekly readiness, task dependencies).</span></li>
+    <li><b data-i18n="m.2t">Power Query</b><span data-i18n="m.2">Each table is loaded from a named Excel table and typed explicitly; IDs stay as text. The file path is a parameter (LaunchDataPath) so the model refreshes on any machine.</span></li>
+    <li><b data-i18n="m.3t">Data model</b><span data-i18n="m.3">Star schema with single-direction filters. Relationships that would create ambiguous paths are kept inactive; tasks and training reach destinations through the asset table.</span></li>
+    <li><b data-i18n="m.4t">DAX</b><span data-i18n="m.4">60+ measures, including weighted readiness at the latest snapshot, open and high risks, blocked tasks, training completion, FTE gap, risk-weighted delay and 25 risk-matrix cells.</span></li>
+    <li><b data-i18n="m.5t">Report</b><span data-i18n="m.5">Pages for launch overview, risk control and workforce & training, with a custom theme, slicers and background artwork.</span></li>
+    <li><b data-i18n="m.6t">Checks</b><span id="dqLine" data-i18n="m.6">Keys, relationships, value ranges and date coverage were tested; measure results were recalculated independently in Python and matched the report screenshots and video.</span></li>
+  </ol>
+
+  <div class="two">
+    <div>
+      <h3 data-i18n="m.modelH">Model tables</h3>
+      <div class="table-wrap"><table class="plain" id="modelTable"></table></div>
+    </div>
+    <div>
+      <h3 data-i18n="m.daxH">Key measures (DAX)</h3>
+<pre dir="ltr"><code>Weighted Readiness % =
+VAR WeightedPoints = SUMX ( FactReadinessWeekly,
+    FactReadinessWeekly[ReadinessPct] * RELATED ( DimWorkstream[WeightPercent] ) )
+VAR WeightTotal = SUMX ( FactReadinessWeekly,
+    RELATED ( DimWorkstream[WeightPercent] ) )
+RETURN DIVIDE ( WeightedPoints, WeightTotal * 100 )
+
+Latest Readiness % =
+VAR LatestWeekDate = MAX ( FactReadinessWeekly[SnapshotDate] )
+RETURN CALCULATE ( [Weighted Readiness %],
+    KEEPFILTERS ( FactReadinessWeekly[SnapshotDate] = LatestWeekDate ) )
+
+High Risks =
+CALCULATE ( COUNTROWS ( FactRisk ),
+    FactRisk[RiskScore] &gt;= 15, FactRisk[RiskStatus] &lt;&gt; "Closed" )
+
+Sample Launch Signal =
+IF ( [Failed Inspections] &gt; 0 || [Critical Readiness %] &lt; 0.85,
+     "HOLD / REVIEW",
+     IF ( [High Risks] &gt; 0, "CONDITIONAL GO", "GO CANDIDATE" ) )</code></pre>
+    </div>
+  </div>
+
+  <h3 data-i18n="f.h">Findings from the synthetic data</h3>
+  <ul class="findings" id="findings"></ul>
+
+  <h3 data-i18n="l.h">Limitations</h3>
+  <ul class="ticks muted">
+    <li data-i18n="l.1">All records are synthetic and generated for demonstration. They are not Qiddiya data and say nothing about real operations.</li>
+    <li data-i18n="l.2">The launch signal is a transparent rule, not a forecast or a trained model. "AI" wording in the concept mock-ups is a design idea, not a feature of the report.</li>
+    <li data-i18n="l.3">In the dataset every risk is open and inspections split evenly between passed, pending and failed, so trends in those tables are limited.</li>
+    <li data-i18n="l.4">The web view reproduces the main measures only. Slicer combinations beyond destination are available in Power BI Desktop.</li>
+    <li data-i18n="l.5">Qiddiya and destination names and logos belong to their owners and appear only as context for this portfolio exercise.</li>
+  </ul>
+</section>
+
+<section class="section band" id="downloads" aria-labelledby="dl-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="dl-h" data-i18n="dl.h">Files</h2>
+      <p class="muted" data-i18n="dl.p">Power BI Desktop (free, Windows) is needed only to open the report files. Everything else can be viewed in the browser.</p>
+    </div>
+    <div class="files">
+      <a class="file" href="Qiddiya_LaunchGuard.pbix" download><b>Qiddiya_LaunchGuard.pbix</b><span data-i18n="dl.pbix">Power BI Desktop file · 1.3 MB</span></a>
+      <a class="file" href="https://github.com/AAhmed339/Qiddiya-LaunchGuard/tree/main/الملف%20الاخير%20لتحليل%20القدية" target="_blank" rel="noopener"><b>PBIP project</b><span data-i18n="dl.pbip">Editable report + semantic model (TMDL / BIM)</span></a>
+      <a class="file" href="الملف%20الاخير%20لتحليل%20القدية/LaunchData.xlsx" download><b>LaunchData.xlsx</b><span data-i18n="dl.xlsx">Source workbook (synthetic) · 14 tables</span></a>
+      <a class="file" href="Excel/Qiddiya_LaunchGuard_PowerBI_Data.xlsx" download><b>Qiddiya_LaunchGuard_PowerBI_Data.xlsx</b><span data-i18n="dl.xlsx2">Workbook with model map, measures and layout notes</span></a>
+      <a class="file" href="أدوات/MEASURES_DAX.txt" target="_blank"><b>MEASURES_DAX.txt</b><span data-i18n="dl.dax">Core DAX measures</span></a>
+      <a class="file" href="أدوات/MODEL_RELATIONSHIPS.csv" target="_blank"><b>MODEL_RELATIONSHIPS.csv</b><span data-i18n="dl.rel">Relationship map</span></a>
+      <a class="file" href="Qiddiya_Theme.json" target="_blank"><b>Qiddiya_Theme.json</b><span data-i18n="dl.theme">Power BI theme</span></a>
+      <a class="file" href="site/data/kpis.json" target="_blank"><b>kpis.json</b><span data-i18n="dl.kpis">Recomputed measures and data-quality results</span></a>
+      <a class="file" href="https://github.com/AAhmed339/Qiddiya-LaunchGuard/archive/refs/heads/main.zip"><b>Full repository (ZIP)</b><span data-i18n="dl.zip">All project files, design assets and media</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p><strong data-i18n="name">Ahmed Aljabri</strong> · <span data-i18n="foot.role">Data Analysis & Business Intelligence</span></p>
+  <p class="muted" data-i18n="foot.disc">Independent portfolio project with synthetic data. Not an official Qiddiya product and not affiliated with or endorsed by Qiddiya.</p>
+  <p><a href="https://github.com/AAhmed339/Qiddiya-LaunchGuard" target="_blank" rel="noopener" data-i18n="foot.gh">View the repository on GitHub</a></p>
+</footer>
+
+<dialog id="lightbox" aria-label="Image viewer">
+  <div class="lb-bar">
+    <span id="lbTitle"></span>
+    <div>
+      <a id="lbOrig" href="#" target="_blank" rel="noopener" data-i18n="lb.orig">Original file</a>
+      <button type="button" id="lbPrev" aria-label="Previous">‹</button>
+      <button type="button" id="lbNext" aria-label="Next">›</button>
+      <button type="button" id="lbClose" aria-label="Close">✕</button>
+    </div>
+  </div>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</dialog>
+
+<script src="site/data/dashboard-data.js"></script>
+<script src="site/js/app.js"></script>
+</body>
+</html>

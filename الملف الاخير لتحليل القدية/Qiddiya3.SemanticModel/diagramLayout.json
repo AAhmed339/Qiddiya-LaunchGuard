@@ -1,0 +1,190 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 82,
+        "y": 68
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 370.11422745585151,
+            "y": 254.19895150542175
+          },
+          "nodeIndex": "DimAsset",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 658.02796744942043,
+            "y": 439.49455027139413
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 831.189852721754
+          },
+          "nodeIndex": "DimDestination",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1397.3926055516042,
+            "y": 931.57227218786306
+          },
+          "nodeIndex": "DimPhase",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1631.3926055516042,
+            "y": 684.46885223616891
+          },
+          "nodeIndex": "DimScenario",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1234.0332769843103,
+            "y": 136.78800850909647
+          },
+          "nodeIndex": "DimVendor",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 656.58417378564627,
+            "y": 1072.120415980786
+          },
+          "nodeIndex": "DimWorkstream",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 154.78322574113906,
+            "y": 557.26661153577038
+          },
+          "nodeIndex": "FactDependency",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 516.72203458874981,
+            "y": -50
+          },
+          "nodeIndex": "FactInspection",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1107.3940996053643,
+            "y": 1073.5957964782635
+          },
+          "nodeIndex": "FactReadinessWeekly",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 817.38257458535759,
+            "y": 1318.9377044723378
+          },
+          "nodeIndex": "FactResource",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 895.94912163121489,
+            "y": 716.46735696034966
+          },
+          "nodeIndex": "FactRisk",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 946.81369675886094,
+            "y": 344.55818215059821
+          },
+          "nodeIndex": "FactTask",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 81.854568182580067,
+            "y": 67.682935083754955
+          },
+          "nodeIndex": "FactTraining",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

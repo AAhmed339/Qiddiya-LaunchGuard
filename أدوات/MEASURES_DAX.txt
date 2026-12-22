@@ -1,0 +1,20 @@
+-- Create these as measures (Modeling > New measure). All records are synthetic.
+Tasks = COUNTROWS(FactTask)
+Assets = DISTINCTCOUNT(DimAsset[AssetID])
+Destinations = DISTINCTCOUNT(DimDestination[DestinationID])
+Task Completion % = DIVIDE(SUM(FactTask[ProgressPct]),COUNTROWS(FactTask)*100,0)
+Overall Readiness % = DIVIDE(SUMX(FactReadinessWeekly,FactReadinessWeekly[ReadinessPct]),COUNTROWS(FactReadinessWeekly)*100,0)
+Latest Snapshot Date = MAX(FactReadinessWeekly[SnapshotDate])
+Latest Readiness % = VAR LastDate = MAX(FactReadinessWeekly[SnapshotDate]) RETURN CALCULATE(AVERAGE(FactReadinessWeekly[ReadinessPct])/100,FactReadinessWeekly[SnapshotDate]=LastDate)
+Critical Readiness % = VAR LastDate = MAX(FactReadinessWeekly[SnapshotDate]) RETURN CALCULATE(AVERAGE(FactReadinessWeekly[ReadinessPct])/100,FactReadinessWeekly[SnapshotDate]=LastDate,DimWorkstream[WorkstreamName]="Safety & Compliance")
+Open Risks = CALCULATE(COUNTROWS(FactRisk),FactRisk[RiskStatus]<>"Closed")
+High Risks = CALCULATE(COUNTROWS(FactRisk),FactRisk[RiskScore]>=15,FactRisk[RiskStatus]<>"Closed")
+Open Blockers = CALCULATE(COUNTROWS(FactTask),FactTask[Status]="Blocked")
+Failed Inspections = CALCULATE(COUNTROWS(FactInspection),FactInspection[Result]="Failed")
+Training Completion % = DIVIDE(SUM(FactTraining[Completed]),SUM(FactTraining[Assigned]),0)
+Resource Gap FTE = SUM(FactResource[PlannedFTE])-SUM(FactResource[AvailableFTE])
+Budget at Risk (Illustrative SAR) = SUMX(FILTER(FactResource,FactResource[PlannedFTE]>FactResource[AvailableFTE]),FactResource[MonthlyBudgetSAR])
+Risk-Weighted Delay Days (Proxy) = DIVIDE(SUMX(FILTER(FactRisk,FactRisk[RiskStatus]<>"Closed"),FactRisk[PotentialDelayDays]*FactRisk[RiskScore]),SUMX(FILTER(FactRisk,FactRisk[RiskStatus]<>"Closed"),FactRisk[RiskScore]),0)
+Launch Decision = IF([Failed Inspections]>0 || [Critical Readiness %]<0.85,"HOLD / REVIEW",IF([High Risks]>0,"CONDITIONAL GO","GO CANDIDATE"))
+-- What-if controls: create Power BI numeric parameters for training, safety and ICT, then bind measures.
+-- Never treat illustrative proxies as validated AI forecasts.
